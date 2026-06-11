@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Muhammad Mudassir — Web Designer & Full Stack Developer. WordPress, POS Systems, Mobile Apps, 3D Web Applications & Desktop Software.">
+    <title>Muhammad Mudassir - Portfolio</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --apple-blue: #007aff;
+            --apple-pink: #ff2d55;
+            --apple-purple: #5856d6;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-dark: #1d1d1f;
+            --bg-light: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+            letter-spacing: -0.01em;
+            position: relative;
+        }
+
+        /* Dynamic Background */
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.5;
+            animation: move linear infinite;
+        }
+
+        .blob-1 {
+            background: var(--apple-blue);
+            top: -10%;
+            left: -10%;
+            animation-duration: 25s;
+        }
+
+        .blob-2 {
+            background: var(--apple-pink);
+            top: 50%;
+            left: 70%;
+            animation-duration: 30s;
+        }
+
+        .blob-3 {
+            background: var(--apple-purple);
+            top: 80%;
+            left: 20%;
+            animation-duration: 20s;
+        }
+
+        .blob-4 {
+            background: #ffcc00;
+            top: 20%;
+            left: 40%;
+            animation-duration: 35s;
+        }
+
+        @keyframes move {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(100px, 50px) scale(1.2);
+            }
+            66% {
+                transform: translate(-50px, 150px) scale(0.8);
+            }
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .outfit {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(40px) saturate(180%);
+            -webkit-backdrop-filter: blur(40px) saturate(180%);
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--text-dark) !important;
+            letter-spacing: -0.01em;
+        }
+
+        .hero {
+            padding: 180px 0 120px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(180deg, #1d1d1f 0%, #434345 50%, #6e6e73 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            color: var(--apple-blue);
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .hstat {
+            text-align: center;
+        }
+
+        .hstat .n {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .hstat .l {
+            font-size: 0.75rem;
+            color: #86868b;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+
+        .btn-apple {
+            background: var(--text-dark);
+            color: white;
+            border-radius: 980px;
+            padding: 12px 28px;
+            font-weight: 500;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+            box-shadow: 0 4px 14px 0 rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+        }
+
+        .btn-apple:hover {
+            transform: scale(1.1) translateY(-2px);
+            background: #000;
+            color: white;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-apple-outline {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--apple-blue);
+            color: var(--apple-blue);
+            border-radius: 980px;
+            padding: 12px 28px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-apple-outline:hover {
+            background: rgba(0, 122, 255, 0.1);
+            transform: translateY(-2px);
+            color: var(--apple-blue);
+        }
+
+        .btn-company {
+            background: linear-gradient(135deg, var(--apple-purple), var(--apple-pink));
+            color: white;
+            border-radius: 980px;
+            padding: 12px 28px;
+            font-weight: 500;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+            box-shadow: 0 4px 14px 0 rgba(88, 86, 214, 0.25);
+            text-decoration: none;
+        }
+
+        .btn-company:hover {
+            transform: scale(1.1) translateY(-2px);
+            box-shadow: 0 6px 24px rgba(88, 86, 214, 0.4);
+            color: white;
+            filter: brightness(1.1);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(50px) saturate(150%);
+            -webkit-backdrop-filter: blur(50px) saturate(150%);
+            border: 1px solid var(--glass-border);
+            border-radius: 36px;
+            padding: 3rem;
+            height: 100%;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
+            border-color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 5rem;
+            background: linear-gradient(to bottom, #1d1d1f, #86868b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--apple-blue);
+            margin: 4px;
+        }
+
+        .skill-node {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            padding: 25px;
+            border-radius: 28px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            height: 100%;
+        }
+
+        .skill-node:hover {
+            transform: scale(1.1) rotate(2deg);
+            background: rgba(255, 255, 255, 0.7);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .skill-node i {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--apple-blue), var(--apple-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .invisible-skill {
+            background: rgba(255, 255, 255, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: white;
+            border-radius: 980px;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05) rotate(-1deg);
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.4);
+            color: white;
+        }
+
+        .footer {
+            padding: 80px 0;
+            background: transparent;
+            text-align: center;
+            color: #86868b;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .blob {
+                width: 300px;
+                height: 300px;
+            }
+
+            .hero-stats {
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Container -->
+    <div class="bg-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+        <div class="blob blob-4"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">MUHAMMAD MUDASSIR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-dark fw-500" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-500" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-500" href="#websites">Websites</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-500" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark fw-500" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero text-center">
+        <div class="container">
+            <h1 data-aos="fade-up">Muhammad Mudassir</h1>
+            <h2 data-aos="fade-up" data-aos-delay="100">Web Designer &amp; Full Stack Developer</h2>
+            <p class="lead mb-5 col-lg-7 mx-auto text-dark" style="opacity: 0.8;" data-aos="fade-up" data-aos-delay="200">
+                Building professional WordPress websites, mobile apps, 3D web applications,
+                custom desktop POS systems, and software solutions that help businesses grow.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="300">
+                <a href="#experience" class="btn btn-apple">View Projects</a>
+                <a href="#contact" class="btn btn-apple-outline">Let's Connect</a>
+                <a href="https://metabizsolutions.github.io/official-website/" target="_blank" class="btn btn-company">Visit MetaBiz Solutions</a>
+            </div>
+            
+            <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+                <div class="hstat">
+                    <div class="n">13+</div>
+                    <div class="l">Projects</div>
+                </div>
+                <div class="hstat">
+                    <div class="n">8</div>
+                    <div class="l">Websites</div>
+                </div>
+                <div class="hstat">
+                    <div class="n">3</div>
+                    <div class="l">Desktop Apps</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section id="experience" class="py-5">
+        <div class="container py-5">
+            <h2 class="section-title" data-aos="fade-up">Work Experience</h2>
+            <div class="row g-4">
+                <!-- Alizay Baking -->
+                <div class="col-lg-6" data-aos="fade-up">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="mb-3">
+                            <i class="fas fa-mobile-alt fa-2x" style="background: linear-gradient(135deg, #ff6b6b, #ee5a24); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        </div>
+                        <h3>Alizay Baking</h3>
+                        <p class="text-secondary small">Mobile Bakery Ordering App</p>
+                        <p class="flex-grow-1">
+                            Production-grade cross-platform mobile app for a home bakery.
+                            Customers browse products, place standard or custom cake orders with
+                            image upload, and track status in real time. Integrated admin panel
+                            for product, inventory, and order management.
+                        </p>
+                        <div class="alert alert-primary py-2 px-3 mb-3 border-0 small" style="background: rgba(0, 122, 255, 0.08); color: var(--apple-blue); border-radius: 12px; font-weight: 500;">
+                            <i class="fas fa-check-circle me-1"></i> Production-ready — customer &amp; admin flows.
+                        </div>
+                        <div>
+                            <span class="tag">React Native</span>
+                            <span class="tag">Expo</span>
+                            <span class="tag">Firebase</span>
+                            <span class="tag">Firestore</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Virtual Chemistry Lab -->
+                <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="mb-3">
+                            <i class="fas fa-flask fa-2x" style="background: linear-gradient(135deg, var(--apple-purple), var(--apple-blue)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        </div>
+                        <h3>Virtual Chemistry Lab</h3>
+                        <p class="text-secondary small">Browser-Based 3D Simulation</p>
+                        <p class="flex-grow-1">
+                            Fully browser-based virtual chemistry lab with realistic 3D flame
+                            test simulations powered by Three.js. Features custom formula
+                            validation, danger detection with explosion animations, spectroscope
+                            view, quiz mode with cloud leaderboard, and PDF lab notebook export.
+                        </p>
+                        <div class="alert alert-primary py-2 px-3 mb-3 border-0 small" style="background: rgba(88,86,214,0.08); color: var(--apple-purple); border-radius: 12px; font-weight: 500;">
+                            <i class="fas fa-check-circle me-1"></i> Full-stack educational platform.
+                        </div>
+                        <div>
+                            <span class="tag">React.js</span>
+                            <span class="tag">Three.js</span>
+                            <span class="tag">WebGL</span>
+                            <span class="tag">Firebase</span>
+                            <span class="tag">jsPDF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dil Psand -->
+                <div class="col-lg-4" data-aos="fade-up">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="mb-3">
+                            <i class="fas fa-store fa-2x" style="background: linear-gradient(135deg, var(--apple-blue), var(--apple-purple)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        </div>
+                        <h3>Dil Psand POS</h3>
+                        <p class="text-secondary small">Solo Project — Independent Delivery</p>
+                        <p class="flex-grow-1">
+                            Complete retail POS and finance management system for a departmental store.
+                            Handles billing, inventory tracking, sales history, daily financial reports,
+                            and expense management — all in one desktop application.
+                        </p>
+                        <div class="alert alert-primary py-2 px-3 mb-3 border-0 small" style="background: rgba(0, 122, 255, 0.08); color: var(--apple-blue); border-radius: 12px; font-weight: 500;">
+                            <i class="fas fa-check-circle me-1"></i> In daily use at Dil Psand store.
+                        </div>
+                        <div>
+                            <span class="tag">C#</span>
+                            <span class="tag">WinForms</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">Windows</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desi Bites -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="mb-3">
+                            <i class="fas fa-utensils fa-2x" style="background: linear-gradient(135deg, var(--apple-blue), var(--apple-purple)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        </div>
+                        <h3>Desi Bites System</h3>
+                        <p class="text-secondary small">MetaBiz Solutions Collaboration</p>
+                        <p class="flex-grow-1">
+                            Full restaurant management system with order tracking, table management,
+                            kitchen display, inventory control, and multi-role staff login —
+                            Manager, Waiter, Chef, and Cashier roles.
+                        </p>
+                        <div class="alert alert-primary py-2 px-3 mb-3 border-0 small" style="background: rgba(0, 122, 255, 0.08); color: var(--apple-blue); border-radius: 12px; font-weight: 500;">
+                            <i class="fas fa-check-circle me-1"></i> Active use at Desi Bites restaurant.
+                        </div>
+                        <div>
+                            <span class="tag">Python</span>
+                            <span class="tag">Tkinter</span>
+                            <span class="tag">SQLite</span>
+                            <span class="tag">Live</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shameem Autos -->
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="mb-3">
+                            <i class="fas fa-car fa-2x" style="background: linear-gradient(135deg, var(--apple-blue), var(--apple-purple)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        </div>
+                        <h3>Shameem Autos POS</h3>
+                        <p class="text-secondary small">MetaBiz Solutions Collaboration</p>
+                        <p class="flex-grow-1">
+                            Enterprise POS for automotive parts and decorative management.
+                            Covers full inventory, billing, supplier records, and complete
+                            sales history for an automotive business.
+                        </p>
+                        <div class="alert alert-primary py-2 px-3 mb-3 border-0 small" style="background: rgba(0, 122, 255, 0.08); color: var(--apple-blue); border-radius: 12px; font-weight: 500;">
+                            <i class="fas fa-check-circle me-1"></i> Deployed at Shameem Autos.
+                        </div>
+                        <div>
+                            <span class="tag">C#</span>
+                            <span class="tag">WinForms</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">Windows</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WordPress Websites -->
+    <section id="websites" class="py-5">
+        <div class="container py-5 text-center">
+            <h2 class="section-title" data-aos="fade-up">WordPress Websites</h2>
+            
+            <div class="glass-card mb-5 text-start d-flex align-items-center gap-3 p-4" data-aos="fade-up">
+                <i class="fas fa-tools text-primary fa-lg"></i>
+                <div class="text-secondary small">
+                    All sites were <strong>designed and built from scratch</strong> — custom layouts, plugin setup, product uploads, and client training included. 
+                    Some sites are offline due to client hosting expiry.
+                </div>
+            </div>
+
+            <div class="row g-4 justify-content-center text-center">
+                <!-- Blushfi -->
+                <div class="col-md-8 col-lg-4" data-aos="fade-up">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h4 class="mb-0">Blushfi</h4>
+                            <span class="badge bg-success" style="font-size:0.65rem; padding: 4px 8px; border-radius: 20px;">Live</span>
+                        </div>
+                        <p class="text-secondary small flex-grow-1">Beauty products e-commerce — skincare &amp; cosmetics store.</p>
+                        <div class="mb-3">
+                            <span class="tag">WordPress</span>
+                            <span class="tag">WooCommerce</span>
+                        </div>
+                        <a href="https://blushfi.com" target="_blank" class="btn btn-apple-outline btn-sm w-100 text-center py-2" style="font-size: 0.8rem;">
+                            <i class="fas fa-external-link-alt me-1"></i> Visit Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Shafay Farms -->
+                <div class="col-md-8 col-lg-4" data-aos="fade-up" data-aos-delay="50">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h4 class="mb-0">Shafay Farms</h4>
+                            <span class="badge bg-success" style="font-size:0.65rem; padding: 4px 8px; border-radius: 20px;">Live</span>
+                        </div>
+                        <p class="text-secondary small flex-grow-1">Honey, desi ghee, green chutney &amp; seeds — delivering across Pakistan.</p>
+                        <div class="mb-3">
+                            <span class="tag">WordPress</span>
+                            <span class="tag">WooCommerce</span>
+                        </div>
+                        <a href="https://shafayfarms.com" target="_blank" class="btn btn-apple-outline btn-sm w-100 text-center py-2" style="font-size: 0.8rem;">
+                            <i class="fas fa-external-link-alt me-1"></i> Visit Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- WeCare Pharmacy -->
+                <div class="col-md-8 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h4 class="mb-0">WeCare Pharmacy</h4>
+                            <span class="badge bg-success" style="font-size:0.65rem; padding: 4px 8px; border-radius: 20px;">Live</span>
+                        </div>
+                        <p class="text-secondary small flex-grow-1">Online pharmacy selling medicines in the USA — product catalogue &amp; orders.</p>
+                        <div class="mb-3">
+                            <span class="tag">WordPress</span>
+                            <span class="tag">WooCommerce</span>
+                        </div>
+                        <a href="https://wecarepharmacy00.com" target="_blank" class="btn btn-apple-outline btn-sm w-100 text-center py-2" style="font-size: 0.8rem;">
+                            <i class="fas fa-external-link-alt me-1"></i> Visit Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- WeCare Enterprises -->
+                <div class="col-md-8 col-lg-4" data-aos="fade-up" data-aos-delay="150">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h4 class="mb-0">WeCare Ent.</h4>
+                            <span class="badge bg-success" style="font-size:0.65rem; padding: 4px 8px; border-radius: 20px;">Live</span>
+                        </div>
+                        <p class="text-secondary small flex-grow-1">Wholesale medicine supplier — B2B catalogue &amp; business enquiries.</p>
+                        <div class="mb-3">
+                            <span class="tag">WordPress</span>
+                            <span class="tag">WooCommerce</span>
+                        </div>
+                        <a href="https://wecarenterprises.com" target="_blank" class="btn btn-apple-outline btn-sm w-100 text-center py-2" style="font-size: 0.8rem;">
+                            <i class="fas fa-external-link-alt me-1"></i> Visit Website
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sir Mehboob Khan -->
+                <div class="col-md-8 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div>
+                                <h4 class="mb-0">Sir Mehboob</h4>
+                                <small class="text-secondary d-block mt-1" style="font-size: 0.75rem;">sirmehboobkhan.com</small>
+                            </div>
+                            <span class="badge bg-secondary" style="font-size:0.65rem; padding: 4px 8px; border-radius: 20px;">Offline</span>
+                        </div>
+                        <p class="text-secondary small flex-grow-1">LMS website — online courses, student portal &amp; content management.</p>
+                        <div class="mb-3">
+                            <span class="tag">WordPress</span>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm w-100 py-2 mt-auto" style="font-size: 0.8rem;" disabled>
+                            <i class="fas fa-lock me-1"></i> Hosting Expired
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Aromazure -->
+                <div class="col-md-8 col-lg-4" data-aos="fade-up" data-aos-delay="250">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div>
+                                <h4 class="mb-0">Aromazure</h4>
+                                <small class="text-secondary d-block mt-1" style="font-size: 0.75rem;">aromazure.com</small>
+                            </div>
+                            <span class="badge bg-secondary" style="font-size:0.65rem; padding: 4px 8px; border-radius: 20px;">Offline</span>
+                        </div>
+                        <p class="text-secondary small flex-grow-1">Online perfume store — fragrances delivered across Pakistan.</p>
+                        <div class="mb-3">
+                            <span class="tag">WordPress</span>
+                            <span class="tag">WooCommerce</span>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm w-100 py-2 mt-auto" style="font-size: 0.8rem;" disabled>
+                            <i class="fas fa-lock me-1"></i> Hosting Expired
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sasti Offer -->
+                <div class="col-md-8 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div>
+                                <h4 class="mb-0">Sasti Offer</h4>
+                                <small class="text-secondary d-block mt-1" style="font-size: 0.75rem;">sastioffer.com</small>
+                            </div>
+                            <span class="badge bg-secondary" style="font-size:0.65rem; padding: 4px 8px; border-radius: 20px;">Offline</span>
+                        </div>
+                        <p class="text-secondary small flex-grow-1">Multi-product dropshipping store — electronics &amp; daily-use items.</p>
+                        <div class="mb-3">
+                            <span class="tag">WordPress</span>
+                            <span class="tag">WooCommerce</span>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm w-100 py-2 mt-auto" style="font-size: 0.8rem;" disabled>
+                            <i class="fas fa-lock me-1"></i> Hosting Expired
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chamra Charm -->
+                <div class="col-md-8 col-lg-4" data-aos="fade-up" data-aos-delay="350">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div>
+                                <h4 class="mb-0">Chamra Charm</h4>
+                                <small class="text-secondary d-block mt-1" style="font-size: 0.75rem;">chamracharm.com</small>
+                            </div>
+                            <span class="badge bg-secondary" style="font-size:0.65rem; padding: 4px 8px; border-radius: 20px;">Offline</span>
+                        </div>
+                        <p class="text-secondary small flex-grow-1">Leather goods brand — bags, wallets &amp; accessories e-commerce.</p>
+                        <div class="mb-3">
+                            <span class="tag">WordPress</span>
+                            <span class="tag">WooCommerce</span>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm w-100 py-2 mt-auto" style="font-size: 0.8rem;" disabled>
+                            <i class="fas fa-lock me-1"></i> Hosting Expired
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Management Section -->
+    <section id="social-media" class="py-5">
+        <div class="container py-5 text-center">
+            <h2 class="section-title" data-aos="fade-up">Social Media Management</h2>
+            <div class="row g-4 justify-content-center text-center">
+                <!-- Dreamy Gift Studio -->
+                                    <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="0">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div>
+                                <h4 class="mb-0">Dreamy Gift Studio</h4>
+                                <small class="text-secondary d-block mt-1" style="font-size:0.75rem;">Custom Gift Shop</small>
+                            </div>
+                            <span class="badge bg-success" style="font-size:0.65rem; padding:4px 8px; border-radius:20px;">Live</span>
+                        </div>
+                        <p class="text-secondary small flex-grow-1">🎁 Customized gifts, bouquets, baskets. 🎉 Order via WhatsApp or DM.</p>
+                        <div class="mb-3">
+                            <span class="tag">Facebook</span>
+                            <span class="tag">Instagram</span>
+                        </div>
+                        <a href="https://www.facebook.com/profile.php?id=61587242498583" target="_blank" class="btn btn-apple-outline btn-sm w-100 text-center py-2" style="font-size:0.8rem;">
+                            <i class="fab fa-facebook-f me-1"></i> Facebook
+                        </a>
+                        <a href="https://www.instagram.com/dreamygift_studio?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn btn-apple-outline btn-sm w-100 text-center py-2 mt-2" style="font-size:0.8rem;">
+                            <i class="fab fa-instagram me-1"></i> Instagram
+                        </a>
+                    </div>
+                </div>
+                <!-- EcoversalHub -->
+                <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card d-flex flex-column h-100">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div>
+                                <h4 class="mb-0">EcoversalHub</h4>
+                                <small class="text-secondary d-block mt-1" style="font-size:0.75rem;">Hair Oil Brand</small>
+                            </div>
+                            <span class="badge bg-success" style="font-size:0.65rem; padding:4px 8px; border-radius:20px;">Live</span>
+                        </div>
+                        <p class="text-secondary small flex-grow-1">🌿 Vital Ecoversal Hair Oil – reduces hair fall, nourishes scalp.</p>
+                        <div class="mb-3">
+                            <span class="tag">Facebook</span>
+                            <span class="tag">Instagram</span>
+                        </div>
+                        <a href="https://www.facebook.com/profile.php?id=61588647957894" target="_blank" class="btn btn-apple-outline btn-sm w-100 text-center py-2" style="font-size:0.8rem;">
+                            <i class="fab fa-facebook-f me-1"></i> Facebook
+                        </a>
+                        <a href="https://www.instagram.com/ecoversalhub?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" class="btn btn-apple-outline btn-sm w-100 text-center py-2 mt-2" style="font-size:0.8rem;">
+                            <i class="fab fa-instagram me-1"></i> Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-5">
+        <div class="container py-5">
+            <h2 class="section-title" data-aos="fade-up">Expertise &amp; Skills</h2>
+            <div class="row g-4">
+                <!-- Hard Skills -->
+                <div class="col-6 col-md-3" data-aos="zoom-in">
+                    <div class="skill-node">
+                        <i class="fab fa-wordpress"></i>
+                        <h5>WordPress</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="50">
+                    <div class="skill-node">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h5>WooCommerce</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="skill-node">
+                        <i class="fab fa-windows"></i>
+                        <h5>C# / .NET</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="150">
+                    <div class="skill-node">
+                        <i class="fab fa-python"></i>
+                        <h5>Python</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="skill-node">
+                        <i class="fas fa-database"></i>
+                        <h5>MySQL</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="skill-node">
+                        <i class="fas fa-palette"></i>
+                        <h5>Web Design</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="skill-node">
+                        <i class="fas fa-desktop"></i>
+                        <h5>WinForms</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="350">
+                    <div class="skill-node">
+                        <i class="fas fa-search"></i>
+                        <h5>SEO</h5>
+                    </div>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="row g-4 justify-content-center mt-5 mx-auto">
+                    <div class="col-md-6 col-lg-4" data-aos="fade-right">
+                        <div class="skill-node invisible-skill text-start h-100">
+                            <i class="fas fa-user-check"></i>
+                            <h5>Client-First Mindset</h5>
+                            <p class="small text-muted mb-0">Understanding what a client actually needs — and delivering exactly that, not just what was asked for.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                        <div class="skill-node invisible-skill text-start h-100">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <h5>Problem Solving</h5>
+                            <p class="small text-muted mb-0">Turning real business challenges into clean, working software — without overcomplicating things.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4" data-aos="fade-left">
+                        <div class="skill-node invisible-skill text-start h-100">
+                            <i class="fas fa-users"></i>
+                            <h5>Team Collaboration</h5>
+                            <p class="small text-muted mb-0">Proven experience working in teams on production-level software — alongside MetaBiz Solutions.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mt-lg-4" data-aos="fade-up" data-aos-delay="50">
+                        <div class="skill-node invisible-skill text-start h-100">
+                            <i class="fas fa-bolt"></i>
+                            <h5>Fast &amp; Reliable Delivery</h5>
+                            <p class="small text-muted mb-0">Projects delivered on time with clear communication throughout — no surprises for clients.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4 mt-lg-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="skill-node invisible-skill text-start h-100">
+                            <i class="fas fa-sync-alt"></i>
+                            <h5>Adaptability</h5>
+                            <p class="small text-muted mb-0">Comfortable switching between web design, desktop software, and database work as projects demand.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 text-center">
+        <div class="container py-5">
+            <h2 class="section-title" data-aos="fade-up">Let's Talk</h2>
+            <div class="glass-card col-lg-8 mx-auto py-5" data-aos="zoom-in">
+                <p class="mb-5 text-dark fs-5">Ready to start your next project? Reach out directly.</p>
+                <a href="https://wa.me/923255775600" target="_blank" class="whatsapp-btn">
+                    <i class="fab fa-whatsapp"></i>
+                    Message on WhatsApp
+                </a>
+                <div class="mt-5 text-dark" style="opacity: 0.7;">
+                    <p><i class="fas fa-envelope me-2"></i> mudassirafzal00381@gmail.com</p>
+                    <p><i class="fas fa-phone me-2"></i> +92 325 5775600</p>
+                    <p><i class="fas fa-building me-2"></i> MetaBiz Solutions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Muhammad Mudassir. Designed with passion.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 50
+        });
+
+        // Smooth scrolling for navigation anchors
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar size and shadow adjustment on scroll
+        window.addEventListener('scroll', function () {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.7rem 0';
+                navbar.style.background = 'rgba(255, 255, 255, 0.6)';
+                navbar.style.boxShadow = '0 10px 30px rgba(0,0,0,0.05)';
+            } else {
+                navbar.style.padding = '1rem 0';
+                navbar.style.background = 'rgba(255, 255, 255, 0.4)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+
+</html>
