@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Irfan — Graphic Designer / Digital Marketing Specialist</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Verdana,Geneva,sans-serif}
+  body{background:#150826;color:#f3efff;line-height:1.6}
+  a{color:#ffb347;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+  .logo{font-size:24px;font-weight:800;letter-spacing:1px}
+  .logo span{color:#ff7a18}
+  nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+  .hero{background:linear-gradient(135deg,#2b0a4a 0%,#4b1478 55%,#7b1e5a 100%);border-radius:26px;padding:64px 48px;margin:14px 0 54px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,122,24,.28)}
+  .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:6px 16px;border-radius:30px;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+  .hero h1{font-size:54px;line-height:1.12;margin:20px 0 8px}
+  .hero h1 span{color:#ff9a3d}
+  .hero h2{font-size:22px;font-weight:600;color:#e3d4ff;margin-bottom:16px}
+  .hero p{max-width:640px;color:#efe8ff;font-size:17px}
+  .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;position:relative;z-index:2}
+  .btn{background:#ff7a18;color:#fff;padding:14px 32px;border-radius:40px;font-weight:700;font-size:16px}
+  .btn.ghost{background:transparent;border:2px solid #ffb347;color:#ffb347}
+  .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:38px;position:relative;z-index:2}
+  .stat{background:rgba(255,255,255,.10);border-radius:16px;padding:16px 24px;min-width:150px}
+  .stat b{font-size:28px;color:#ffb347;display:block}
+  .stat small{color:#e3d4ff}
+  section{margin-bottom:58px}
+  .kicker{color:#ff9a3d;letter-spacing:3px;text-transform:uppercase;font-size:13px;font-weight:700}
+  section>h2{font-size:34px;margin:6px 0 22px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .card{background:#221040;border:1px solid #3d1e6e;border-radius:20px;padding:28px}
+  .card .icon{font-size:34px;margin-bottom:12px}
+  .card h3{font-size:20px;margin-bottom:8px}
+  .card p{color:#cfc2f2;font-size:15px}
+  .price{margin-top:16px;font-size:22px;font-weight:800;color:#ff9a3d}
+  .price small{font-size:13px;color:#cfc2f2;font-weight:400}
+  .sample{border-radius:20px;overflow:hidden;background:#221040;border:1px solid #3d1e6e}
+  .sample .visual{height:190px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+  .v1{background:linear-gradient(120deg,#ff7a18,#e63b7a)}
+  .v2{background:linear-gradient(120deg,#123c2e,#0e7a5f)}
+  .v3{background:linear-gradient(120deg,#1b2a6b,#6a1bb0)}
+  .visual .tag{align-self:flex-start;background:rgba(0,0,0,.35);padding:4px 12px;border-radius:20px;font-size:12px;letter-spacing:1px}
+  .visual .big{font-size:30px;font-weight:800;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+  .swatches{display:flex;gap:8px}
+  .swatches i{width:34px;height:34px;border-radius:9px;display:block;border:2px solid rgba(255,255,255,.5)}
+  .bars{display:flex;align-items:flex-end;gap:9px;height:74px}
+  .bars i{flex:1;background:linear-gradient(180deg,#ffb347,#ff7a18);border-radius:6px 6px 0 0;display:block}
+  .sample .body{padding:22px}
+  .sample h3{font-size:19px;margin-bottom:6px}
+  .sample p{color:#cfc2f2;font-size:15px}
+  .metrics{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .metrics div{background:#2e1657;border-radius:12px;padding:10px 14px;text-align:center}
+  .metrics b{color:#ffb347;font-size:18px;display:block}
+  .metrics small{color:#cfc2f2;font-size:12px}
+  .case{background:#221040;border-left:6px solid #ff7a18;border-radius:16px;padding:28px;margin-bottom:20px}
+  .case h3{font-size:21px;margin-bottom:14px}
+  .case p{color:#e8defc;margin-bottom:10px;font-size:15.5px}
+  .case b.lbl{color:#ff9a3d;text-transform:uppercase;font-size:13px;letter-spacing:1.5px}
+  .quote{font-size:40px;color:#ff7a18;line-height:1}
+  .stars{color:#ffb347;letter-spacing:3px;margin:10px 0}
+  .who{margin-top:14px;font-weight:700}
+  .who small{display:block;color:#cfc2f2;font-weight:400}
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{background:#2e1657;border:1px solid #4b2a86;padding:10px 20px;border-radius:30px;font-size:15px}
+  .contact{background:linear-gradient(135deg,#4b1478,#7b1e5a);border-radius:26px;padding:52px 44px;text-align:center;margin-bottom:54px}
+  .contact h2{font-size:34px;margin-bottom:12px}
+  .contact p{color:#efe8ff;max-width:560px;margin:0 auto 26px}
+  footer{text-align:center;color:#9d8cc9;padding:24px 0 40px;font-size:14px}
+  @media(max-width:640px){.hero{padding:42px 26px}.hero h1{font-size:38px}nav ul{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="logo">MUHAMMAD <span>IRFAN</span></div>
+    <ul><li><a href="#services">Services</a></li><li><a href="#work">Work Samples</a></li><li><a href="#cases">Case Studies</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li></ul>
+  </nav>
+  <header class="hero">
+    <span class="badge">Available for Freelance Projects</span>
+    <h1>Muhammad <span>Irfan</span></h1>
+    <h2>Graphic Designer / Digital Marketing Specialist</h2>
+    <p>I help small businesses get noticed, get clicks and get customers. I design scroll-stopping social media graphics, build complete brand identities, and run targeted Meta ad campaigns that turn viewers into buyers.</p>
+    <div class="cta"><a class="btn" href="#contact">Hire Me</a><a class="btn ghost" href="#contact">Book a Call</a></div>
+    <div class="stats">
+      <div class="stat"><b>40+</b><small>Designs Delivered</small></div>
+      <div class="stat"><b>3.2x</b><small>Average Ad ROAS</small></div>
+      <div class="stat"><b>25+</b><small>Happy Clients</small></div>
+      <div class="stat"><b>98%</b><small>On-Time Delivery</small></div>
+    </div>
+  </header>
+  <section id="services">
+    <div class="kicker">What I Do</div><h2>My Services</h2>
+    <div class="grid">
+      <div class="card"><div class="icon">&#128241;</div><h3>Social Media Marketing</h3><p>Complete monthly management of Facebook and Instagram — content plan, post designs, captions and growth strategy.</p><div class="price">$100 <small>/ month</small></div></div>
+      <div class="card"><div class="icon">&#128269;</div><h3>SEO Services</h3><p>On-page SEO, keyword research and Google Business Profile setup so customers find you first on Google.</p><div class="price">$150 <small>/ month</small></div></div>
+      <div class="card"><div class="icon">&#127919;</div><h3>Facebook &amp; Instagram Ads</h3><p>Targeted Meta ad campaigns for leads and sales, with audience research, ad creatives and weekly reports.</p><div class="price">$80 <small>/ campaign</small></div></div>
+      <div class="card"><div class="icon">&#9997;&#65039;</div><h3>Content Marketing</h3><p>Engaging posts, ad copy and content calendars that build trust and keep your audience coming back.</p><div class="price">$60 <small>/ package</small></div></div>
+    </div>
+  </section>
+  <section id="work">
+    <div class="kicker">Portfolio</div><h2>Service Samples</h2>
+    <div class="grid">
+      <div class="sample">
+        <div class="visual v1"><span class="tag">SOCIAL MEDIA POST / AD DESIGN</span><div class="big">50% OFF<br>Weekend Sale!</div><small>Custom promotional graphic — fashion boutique campaign</small></div>
+        <div class="body"><h3>Social Media Post / Ad Designs</h3><p>Custom promotional graphics designed to boost engagement and reach — bold colors, clear offer, strong call-to-action.</p>
+        <div class="metrics"><div><b>48K</b><small>Reach</small></div><div><b>+212%</b><small>Engagement</small></div><div><b>1,340</b><small>Link Clicks</small></div></div></div>
+      </div>
+      <div class="sample">
+        <div class="visual v2"><span class="tag">BRAND IDENTITY / VISUAL KIT</span><div class="big">FreshMart<br>Organic Store</div><div class="swatches"><i style="background:#0e7a5f"></i><i style="background:#a8d94e"></i><i style="background:#f5eeda"></i><i style="background:#123c2e"></i></div></div>
+        <div class="body"><h3>Brand Identity / Visual Kit</h3><p>Complete visual kit — logo design, color palette, typography and profile branding for a consistent look everywhere.</p>
+        <div class="metrics"><div><b>1</b><small>Logo + Variants</small></div><div><b>4</b><small>Brand Colors</small></div><div><b>12</b><small>Templates</small></div></div></div>
+      </div>
+      <div class="sample">
+        <div class="visual v3"><span class="tag">META ADS CAMPAIGN</span><div class="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:78%"></i><i style="height:100%"></i></div><small>Leads growing week by week — Facebook &amp; Instagram</small></div>
+        <div class="body"><h3>Meta Ads Campaign Setup</h3><p>Targeted Facebook and Instagram ad campaign built for lead generation — audience targeting, ad sets and retargeting.</p>
+        <div class="metrics"><div><b>4.8%</b><small>CTR</small></div><div><b>326</b><small>Leads</small></div><div><b>$0.42</b><small>Cost / Lead</small></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="cases">
+    <div class="kicker">Proven Results</div><h2>Case Studies</h2>
+    <div class="case">
+      <h3>Case Study 1 — Improving Ad Click-Through Rates for a Clothing Store</h3>
+      <p><b class="lbl">Problem —</b> A clothing store was running Facebook ads but getting very few clicks. CTR was only 0.9% and ad budget was being wasted.</p>
+      <p><b class="lbl">Solution —</b> I redesigned the ad creatives with bold offers and clear product photos, rewrote the ad copy with a strong call-to-action, and narrowed the audience targeting by age, city and interests.</p>
+      <p><b class="lbl">Result —</b> CTR improved from 0.9% to 4.8% within two weeks, cost per click dropped by 61%, and the store received 326 leads from a single campaign.</p>
+    </div>
+    <div class="case">
+      <h3>Case Study 2 — Building a Consistent Brand Identity for an Organic Store</h3>
+      <p><b class="lbl">Problem —</b> An organic grocery store used different colors, fonts and logos on every platform, so customers could not recognize the brand.</p>
+      <p><b class="lbl">Solution —</b> I created a complete visual kit — a new logo, a fixed color palette, brand typography, profile pictures, covers and 12 ready-to-use social media templates.</p>
+      <p><b class="lbl">Result —</b> The brand now looks professional and consistent everywhere. Instagram followers grew by 180% in one month and profile visits doubled.</p>
+    </div>
+  </section>
+  <section id="reviews">
+    <div class="kicker">Client Love</div><h2>Testimonials</h2>
+    <div class="grid">
+      <div class="card"><div class="quote">&ldquo;</div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Muhammad Irfan redesigned our ad posts and our clicks increased within days. Very professional and always delivers on time.</p><div class="who">Usman Tariq<small>Owner, City Clothing Store</small></div></div>
+      <div class="card"><div class="quote">&ldquo;</div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Clear communication from start to finish. He explained every step of the ad campaign and shared weekly reports. Highly recommended!</p><div class="who">Fatima Zahra<small>Manager, FreshMart Organic Store</small></div></div>
+      <div class="card"><div class="quote">&ldquo;</div><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>Quality work at a fair price. Our brand identity kit looks premium and our customers now recognize us instantly.</p><div class="who">Bilal Ahmed<small>Founder, TechFix Mobile Shop</small></div></div>
+    </div>
+  </section>
+  <section>
+    <div class="kicker">Toolbox</div><h2>Skills &amp; Tools</h2>
+    <div class="chips"><span class="chip">Meta Ads Manager</span><span class="chip">Google Analytics</span><span class="chip">Google Ads</span><span class="chip">Canva</span><span class="chip">WordPress</span><span class="chip">SEO</span><span class="chip">Social Media Marketing</span><span class="chip">Logo Design</span><span class="chip">Brand Identity</span><span class="chip">Content Marketing</span></div>
+  </section>
+  <div class="contact" id="contact">
+    <h2>Let's Grow Your Business</h2>
+    <p>Have a project in mind? Message me today and get a free consultation on your design and marketing needs.</p>
+    <div class="cta" style="justify-content:center"><a class="btn" href="mailto:muhammadirfan.marketing@gmail.com">Hire Me</a><a class="btn ghost" href="mailto:muhammadirfan.marketing@gmail.com">Book a Call</a></div>
+    <p style="margin-top:26px">Email: muhammadirfan.marketing@gmail.com<br>LinkedIn: linkedin.com/in/muhammad-irfan-marketing &nbsp;•&nbsp; Instagram: instagram.com/muhammadirfan.marketing</p>
+  </div>
+  <footer>&copy; 2026 Muhammad Irfan — Graphic Designer / Digital Marketing Specialist. All rights reserved.</footer>
+</div>
+</body>
+</html>
