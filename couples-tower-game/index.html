@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>Couples Tower Game — 18+</title>
+<title>Game Band Hai — Admin Naraaz Hai</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -238,9 +238,80 @@
     .tower.wobbling,.modal,.hearts span{animation:none}
     .block,.meter i{transition:none}
   }
+
+  /* ---------- band page (admin naraaz hai) ---------- */
+  #hiddenGame{display:none !important}
+  .closed-page{
+    position:fixed;inset:0;z-index:999;overflow-y:auto;
+    display:flex;align-items:center;justify-content:center;
+    padding:36px 20px calc(36px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:
+      radial-gradient(640px 420px at 50% -8%, rgba(255,77,109,.20), transparent 62%),
+      radial-gradient(520px 460px at 88% 108%, rgba(120,20,60,.35), transparent 60%),
+      linear-gradient(180deg,#1d0712,#2b0a1a 55%,#170510);
+    color:#ffedf3;text-align:center;
+  }
+  .closed-inner{max-width:620px;margin:auto}
+  .closed-heart{width:104px;height:auto;margin:0 auto 6px;display:block;filter:drop-shadow(0 14px 28px rgba(194,24,63,.45))}
+  .closed-heart .half-l{animation:driftL 4.5s ease-in-out infinite}
+  .closed-heart .half-r{animation:driftR 4.5s ease-in-out infinite}
+  @keyframes driftL{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-3px,2px) rotate(-2.5deg)}}
+  @keyframes driftR{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(3px,3px) rotate(2.5deg)}}
+  .closed-tag{
+    display:inline-block;font-size:12px;font-weight:800;letter-spacing:.22em;
+    color:#ffb3c2;border:1px solid rgba(255,122,147,.45);border-radius:999px;
+    padding:6px 14px;margin:14px 0 4px;background:rgba(255,77,109,.08);
+  }
+  .closed-page h1{
+    font-family:"DM Serif Display",serif;font-weight:400;
+    font-size:clamp(36px,8vw,58px);line-height:1.12;margin:14px 0 10px;
+  }
+  .closed-page h1 em{font-style:normal;color:#ff7a93}
+  .closed-lead{font-size:clamp(17px,4.4vw,20px);line-height:1.6;color:#f6cdd8;margin:0 auto 26px;max-width:520px}
+  .closed-verses{display:flex;flex-direction:column;gap:18px;margin:0 auto 28px;max-width:540px}
+  .closed-verses p{margin:0;font-size:16.5px;line-height:1.75;color:#e9b7c6}
+  .closed-verses p b{color:#ffedf3;font-weight:700}
+  .closed-rule{width:64px;height:1px;margin:0 auto;background:linear-gradient(90deg,transparent,#ff7a93,transparent)}
+  .closed-box{
+    border:1px dashed rgba(255,122,147,.5);border-radius:18px;
+    background:rgba(255,77,109,.07);padding:18px 20px;
+    font-size:15.5px;line-height:1.7;color:#f6cdd8;max-width:540px;margin:0 auto;
+  }
+  .closed-box b{color:#fff}
+  .closed-sign{margin:24px 0 0;font-family:"DM Serif Display",serif;font-size:19px;color:#ffb3c2}
+  @media (prefers-reduced-motion: reduce){
+    .closed-heart .half-l,.closed-heart .half-r{animation:none}
+  }
 </style>
 </head>
 <body>
+
+<!-- ======== BAND PAGE — admin naraaz hai, game filhal band hai ======== -->
+<main class="closed-page" aria-labelledby="closedTitle">
+  <div class="closed-inner">
+    <svg class="closed-heart" viewBox="0 0 120 108" role="img" aria-label="Toota hua dil">
+      <path class="half-l" fill="#c2183f" d="M58 100C30 78 12 58 12 36 12 19 24 8 38 8c9 0 17 5 20 12l-6 12 9 8-8 10 8 9-7 11 6 10-2 20z"/>
+      <path class="half-r" fill="#ff4d6d" d="M62 100c28-22 46-42 46-64 0-17-12-28-26-28-9 0-17 5-20 12l6 12-9 8 8 10-8 9 7 11-6 10 2 20z"/>
+    </svg>
+    <span class="closed-tag">FILHAL KE LIYE BAND</span>
+    <h1 id="closedTitle">Admin aap se<br><em>naraaz hai…</em></h1>
+    <p class="closed-lead">Aur wo ab ye game nahi khelna chahta.<br>Is liye ye darwaza aaj band kar diya gaya hai.</p>
+
+    <div class="closed-verses">
+      <p>Kal tak har block ke peeche ek dare chhupa tha,<br>aaj har block ke peeche <b>sirf khamoshi</b> hai.</p>
+      <p>Tower to ab bhi khara hai,<br>magar <b>dil ka tower gir chuka hai</b> —<br>aur is dafa girane wala koi block nahi tha,<br>ek naraazgi thi.</p>
+      <p>Jis ke saath khelna tha, wahi rooth gaya…<br>ab jeet kar bhi kya milega,<br>jab <b>saathi hi naraaz</b> ho?</p>
+      <p>Har challenge adhura reh gaya,<br>har flying kiss hawa mein ruk gayi.<br>Game to phir ban jayegi —<br><b>rootha hua dil har dafa nahi manta.</b></p>
+    </div>
+
+    <div class="closed-rule" aria-hidden="true"></div>
+    <p class="closed-box" style="margin-top:24px">Ye page tab tak band rahega jab tak naraazgi khatam nahi hoti.<br><b>Pehle dil manao, phir game khulegi.</b><br>Shayad ek din admin muskuraye, aur tower phir se khara ho jaye…</p>
+    <p class="closed-sign">— ek rootha hua Admin</p>
+  </div>
+</main>
+
+<!-- ======== POORI GAME IS PAGE KE PEECHAY CHHUPAI GAYI HAI (filhal band) ======== -->
+<div id="hiddenGame" hidden aria-hidden="true">
 
 <!-- ======== 18+ AGE GATE ======== -->
 <div class="overlay open" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
@@ -412,6 +483,8 @@
 </div>
 
 <div class="hearts" id="hearts"></div>
+
+</div><!-- /#hiddenGame — game yahan khatam, upar wala band page hi nazar aayega -->
 
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
