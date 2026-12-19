@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Couples Tower Game — 18+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fdf0f3; --bg2:#fbe3ea; --panel:#ffffff; --panel2:#fff7f9;
+    --ink:#33101f; --muted:#8a5a6b; --line:#f3ccd7;
+    --accent:#c2183f; --accent2:#ff4d6d; --gold:#b07d2b;
+    --wood1:#e0aa6e; --wood2:#c0824a; --wood-ink:#5a3418;
+    --shadow:0 18px 45px rgba(140,20,60,.16);
+    --good:#1d9e6c;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#170a12; --bg2:#220f1b; --panel:#2a1321; --panel2:#331827;
+      --ink:#ffedf3; --muted:#d8a7b8; --line:#4a2438;
+      --accent:#ff4d6d; --accent2:#ff7a93; --gold:#e3b15c;
+      --shadow:0 18px 45px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Outfit",system-ui,sans-serif; color:var(--ink);
+    background:
+      radial-gradient(700px 420px at 85% -5%, rgba(255,77,109,.22), transparent 60%),
+      radial-gradient(600px 500px at -10% 30%, rgba(255,140,90,.14), transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    min-height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button{min-height:44px;cursor:pointer}
+  .wrap{max-width:1060px;margin:0 auto;padding:18px 16px 40px}
+
+  /* ---------- header ---------- */
+  .hero{text-align:center;padding:10px 4px 4px}
+  .hero .badge18{
+    display:inline-block;background:var(--accent);color:#fff;font-weight:800;
+    font-size:12px;letter-spacing:.14em;padding:5px 12px;border-radius:999px;
+  }
+  .hero h1{
+    font-family:"DM Serif Display",serif;font-weight:400;
+    font-size:clamp(34px,7vw,56px);line-height:1.05;margin:12px 0 8px;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p{margin:0 auto;max-width:560px;color:var(--muted);font-size:16px;line-height:1.5}
+
+  /* ---------- setup ---------- */
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);padding:22px;margin:22px auto 0;max-width:620px;
+  }
+  .card h2{margin:0 0 4px;font-size:20px}
+  .card .sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.5}
+  .names{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+  .names .heart{align-self:center;font-size:22px;color:var(--accent);padding-bottom:8px}
+  .gender{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+  .gbtn{border:1.5px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:11px;padding:8px 4px;font-weight:700;font-size:14px;min-height:44px}
+  .gbtn.sel{border-color:var(--accent);color:var(--accent);background:linear-gradient(180deg,rgba(255,77,109,.14),rgba(255,77,109,.05));box-shadow:inset 0 0 0 1px var(--accent)}
+  label.f{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+  input[type=text],input[type=number]{
+    width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:13px;
+    background:var(--panel2);color:var(--ink);padding:10px 14px;font-size:16px;outline:none;
+  }
+  input:focus{border-color:var(--accent)}
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  .level{
+    border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);
+    border-radius:15px;padding:12px 8px;text-align:center;min-height:64px;
+  }
+  .level b{display:block;font-size:15px}
+  .level span{font-size:12px;color:var(--muted);line-height:1.3;display:block;margin-top:2px}
+  .level.sel{border-color:var(--accent);background:linear-gradient(180deg,rgba(255,77,109,.14),rgba(255,77,109,.05));box-shadow:inset 0 0 0 1px var(--accent)}
+  .level.sel b{color:var(--accent)}
+  .field{margin-top:18px}
+  .code-row{display:grid;grid-template-columns:1fr auto;gap:10px}
+  .btn{
+    border:none;border-radius:14px;padding:12px 20px;font-weight:700;font-size:16px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;
+    box-shadow:0 10px 24px rgba(194,24,63,.35);
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.ghost{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+  .btn.big{width:100%;min-height:56px;font-size:18px;margin-top:22px;border-radius:16px}
+  .note{
+    margin-top:16px;background:var(--panel2);border:1px dashed var(--line);
+    border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.55;color:var(--muted);
+  }
+  .note b{color:var(--ink)}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:620px;margin:16px auto 0}
+  .how div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+  .how b{color:var(--accent);display:block;font-size:15px;margin-bottom:3px}
+  @media(max-width:560px){ .how{grid-template-columns:1fr} .levels{grid-template-columns:1fr 1fr 1fr} .level span{display:none} .level{min-height:52px} }
+
+  .mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .mode-toggle .level{min-height:58px}
+  .room-code{
+    text-align:center;background:var(--panel2);border:1.5px dashed var(--accent);
+    border-radius:16px;padding:16px;margin-top:14px;
+  }
+  .room-code .code-big{font-family:"DM Serif Display",serif;font-size:42px;letter-spacing:.18em;color:var(--accent);line-height:1.1}
+  .room-code p{margin:6px 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5}
+  .conn-status{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.55;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+  .conn-status b{color:var(--ink)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .pulse-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--good);margin-right:7px;animation:pulseDot 1.2s ease-in-out infinite}
+  @keyframes pulseDot{0%,100%{opacity:.35}50%{opacity:1}}
+  @media (prefers-reduced-motion: reduce){ .pulse-dot{animation:none} }
+
+  /* ---------- game ---------- */
+  #game{display:none}
+  .layout{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start;margin-top:18px}
+  @media(max-width:820px){ .layout{grid-template-columns:1fr} }
+  .stage{
+    background:var(--panel);border:1px solid var(--line);border-radius:24px;
+    box-shadow:var(--shadow);padding:20px 14px 16px;text-align:center;overflow:hidden;position:relative;
+  }
+  .turn{
+    display:inline-block;font-weight:800;font-size:17px;padding:9px 18px;border-radius:999px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;margin-bottom:6px;
+  }
+  .turn small{display:block;font-weight:500;font-size:12.5px;opacity:.9}
+  .tower-zone{padding:16px 0 4px;perspective:700px}
+  .tower{
+    width:min(88vw,330px);margin:0 auto;display:flex;flex-direction:column;gap:5px;
+    transform-origin:50% 100%;
+  }
+  .tower.wobbling{animation:wobble var(--wob-dur,1.6s) ease-in-out infinite}
+  @keyframes wobble{
+    0%,100%{transform:rotate(calc(var(--wob,0deg) * -1))}
+    50%{transform:rotate(var(--wob,0deg))}
+  }
+  .layer{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+  .layer.alt{padding:0 14px}
+  .block{
+    min-height:34px;border:none;border-radius:7px;position:relative;
+    background:linear-gradient(180deg,var(--wood1),var(--wood2));
+    color:var(--wood-ink);font-weight:800;font-size:11.5px;letter-spacing:.09em;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(90,52,24,.35), 0 2px 4px rgba(60,30,10,.25);
+    display:flex;align-items:center;justify-content:center;gap:4px;
+    transition:transform .45s ease,opacity .45s ease;
+    padding:0 2px;
+  }
+  .block .qmark{font-family:"DM Serif Display",serif;font-size:17px;line-height:1;color:rgba(90,52,24,.55)}
+  .block:not(.gone):not(.locked):active{transform:scale(.96)}
+  .block.locked{opacity:.75;cursor:not-allowed}
+  .block.gone{
+    background:transparent;box-shadow:inset 0 0 0 1.5px dashed var(--line);
+    color:transparent;pointer-events:none;
+  }
+  .block.gone .qmark{display:none}
+  .block.pulling{transform:translateX(70px) rotate(4deg);opacity:0;z-index:3}
+  .tower.fallen .block:not(.gone){
+    transform:translate(var(--fx,0px),var(--fy,60px)) rotate(var(--fr,40deg));
+    opacity:.92;transition:transform .9s cubic-bezier(.3,1.4,.5,1),opacity .9s;
+  }
+  .base{
+    width:min(92vw,370px);height:14px;margin:10px auto 0;border-radius:8px;
+    background:linear-gradient(180deg,#8a5a33,#6b4223);
+    box-shadow:0 8px 18px rgba(60,30,10,.35);
+  }
+  .hint{color:var(--muted);font-size:13.5px;margin:12px 6px 2px;line-height:1.5}
+
+  .panel{display:flex;flex-direction:column;gap:14px}
+  .scores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .score{
+    background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:14px;text-align:center;
+  }
+  .score.active{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent), var(--shadow)}
+  .score .who{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .score .pts{font-family:"DM Serif Display",serif;font-size:34px;line-height:1.1;color:var(--accent)}
+  .score .lbl{font-size:12px;color:var(--muted)}
+  .meter-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .meter-card .row{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:8px}
+  .meter{height:14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+  .meter i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ff2e4d,#ff8a3d,#ffd23d,#37c978);background-size:300px 100%;transition:width .6s ease}
+  .meter-card p{margin:9px 0 0;font-size:13px;color:var(--muted);line-height:1.5}
+  .legend{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+  .legend h3{margin:0 0 10px;font-size:15px}
+  .legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;font-size:13.5px;color:var(--muted)}
+  .legend li{display:flex;align-items:center;gap:8px}
+  .legend .dot{width:11px;height:11px;border-radius:50%;flex:none}
+  .panel .btn.ghost{width:100%}
+
+  /* ---------- overlays / modals ---------- */
+  .overlay{
+    position:fixed;inset:0;background:rgba(24,4,14,.72);backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;padding:18px;z-index:50;
+    padding-bottom:max(18px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .overlay.open{display:flex}
+  .modal{
+    background:var(--panel);color:var(--ink);border-radius:24px;max-width:460px;width:100%;
+    padding:28px 24px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.45);
+    animation:pop .35s cubic-bezier(.2,1.4,.4,1);max-height:92dvh;overflow:auto;
+  }
+  @keyframes pop{from{transform:scale(.85) translateY(16px);opacity:0}to{transform:none;opacity:1}}
+  .modal .big18{
+    width:76px;height:76px;margin:0 auto 14px;border-radius:50%;
+    background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:24px;border:4px solid rgba(255,255,255,.35);
+    box-shadow:0 12px 30px rgba(194,24,63,.5);
+  }
+  .modal h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:30px;margin:0 0 10px;line-height:1.15}
+  .modal p{color:var(--muted);line-height:1.6;margin:0 0 14px;font-size:15.5px}
+  .modal .btn{width:100%;min-height:54px;font-size:17px;margin-top:8px}
+  .modal .btn.ghost{font-size:15px;min-height:48px}
+  .cat-chip{
+    display:inline-block;font-weight:800;letter-spacing:.12em;font-size:12px;color:#fff;
+    padding:6px 14px;border-radius:999px;margin-bottom:14px;
+  }
+  .modal p.challenge-text{font-size:21px;line-height:1.55;font-weight:700;color:var(--ink);margin:0 0 8px}
+  .challenge-who{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .modal .row2{display:grid;grid-template-columns:1.4fr 1fr;gap:10px}
+  .modal .row2 .btn{margin-top:0}
+  .consent{font-size:12.5px;color:var(--muted);margin-top:14px;line-height:1.5}
+  .final-dare{
+    background:var(--panel2);border:1.5px dashed var(--accent);border-radius:16px;
+    padding:16px;font-size:17px;font-weight:600;line-height:1.55;margin:14px 0 6px;
+  }
+  .hearts{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+  .hearts span{position:absolute;bottom:-40px;color:var(--accent2);animation:floatUp 2.2s ease-in forwards}
+  @keyframes floatUp{
+    0%{transform:translateY(0) scale(.6) rotate(0deg);opacity:0}
+    15%{opacity:1}
+    100%{transform:translateY(-105dvh) scale(1.25) rotate(24deg);opacity:0}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tower.wobbling,.modal,.hearts span{animation:none}
+    .block,.meter i{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======== 18+ AGE GATE ======== -->
+<div class="overlay open" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+  <div class="modal">
+    <div class="big18">18+</div>
+    <h2 id="ageTitle">Sirf adults ke liye</h2>
+    <p>Ye couples game <b>bold, adult (18+) sawalon aur challenges</b> par mabni hai. Ye sirf un do adult partners ke liye hai jo apni marzi se khel rahe hon.</p>
+    <p>Kisi bhi waqt <b>“Ruko”</b> kehna ya challenge pass karna bilkul theek hai — mana karna hamesha ok hai. Photo/video sirf dono ki razamandi se, aur screenshot ya recording bina ijazat bilkul nahi.</p>
+    <button class="btn" id="ageYes">Hum dono 18+ hain, razamand hain</button>
+    <button class="btn ghost" id="ageNo">Nahi, wapas jao</button>
+    <p class="consent" id="ageMsg" style="display:none">Theek hai — ye game aap ke liye nahi hai. Page band kar dein.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="badge18">18+ &nbsp;•&nbsp; ONLINE COUPLES ONLY</span>
+    <h1>Tower giraye baghair,<br><em>dil ki baat</em> keh do</h1>
+    <p>Dono apne apne mobile par khelo. Bari bari ek random block nikalo — block par kuch likha nahi, peeche kya hai kisi ko nahi pata. Har challenge video call, chat, voice note ya photo se online hi poora hoga. Jis ke haathon tower gira — woh final online dare karega.</p>
+  </header>
+
+  <!-- ======== SETUP ======== -->
+  <section id="setup">
+    <div class="card">
+      <h2>Game shuru karo</h2>
+      <p class="sub">Apne naam likho, male/female chuno, level chuno, aur video call ya chat saath khula rakho — saaray challenge online mobile par hi honge.</p>
+
+      <div class="mode-toggle" id="modeToggle">
+        <button type="button" class="level" data-mode="local"><b>Ek phone</b><span>Dono ek hi mobile par</span></button>
+        <button type="button" class="level sel" data-mode="online"><b>Online — do phone</b><span>Door se, live sync ke saath</span></button>
+      </div>
+
+      <div id="onlinePanel">
+        <label class="f" for="myName">TUMHARA NAAM</label>
+        <input type="text" id="myName" placeholder="Apna naam likho" maxlength="18" autocomplete="off">
+        <div class="gender" id="myGenderBox" style="max-width:260px">
+          <button type="button" class="gbtn sel" data-g="m">♂ Male</button>
+          <button type="button" class="gbtn" data-g="f">♀ Female</button>
+        </div>
+        <div class="field">
+          <label class="f">ROOM</label>
+          <div class="mode-toggle" id="roleToggle" style="margin-bottom:0">
+            <button type="button" class="level sel" data-role="host"><b>Room banao</b><span>Tum pehle kheloge, code milega</span></button>
+            <button type="button" class="level" data-role="guest"><b>Room join karo</b><span>Partner ka code daalo</span></button>
+          </div>
+        </div>
+        <div class="field" id="joinWrap" style="display:none">
+          <label class="f" for="joinCode">PARTNER KA ROOM CODE</label>
+          <input type="text" id="joinCode" inputmode="numeric" placeholder="6 digit code, masalan 483920" maxlength="6" autocomplete="off">
+        </div>
+        <div class="room-code" id="roomCodeWrap" style="display:none">
+          <div class="code-big" id="roomCodeText">------</div>
+          <p>Ye code partner ko bhej do (WhatsApp par). Partner yehi game khol kar <b>Online → Room join karo</b> mein ye code daalega. Jaise hi woh join karega, game dono phones par khud shuru ho jayegi.</p>
+          <button type="button" class="btn ghost" id="copyCodeBtn">Code copy karo</button>
+        </div>
+        <div class="conn-status" id="connStatus" style="display:none"></div>
+        <div class="note">
+          <b>Online kaise chalegi:</b> Ek partner room banaye, code dusre ko bheje. Dusra join kare to dono ke naam dono phones par aa jayenge. Phir bari bari — jis ki bari, sirf wahi apne phone se block nikal sakega, aur wohi block dusre ke phone par bhi nikalta hua nazar aayega. Challenge bhi dono ko ek saath dikhega.
+        </div>
+      </div>
+
+      <div class="names" id="localNames" style="display:none">
+        <div>
+          <label class="f" for="name1">PLAYER 1</label>
+          <input type="text" id="name1" placeholder="Tumhara naam" maxlength="18" autocomplete="off">
+          <div class="gender" data-player="0">
+            <button type="button" class="gbtn sel" data-g="m">♂ Male</button>
+            <button type="button" class="gbtn" data-g="f">♀ Female</button>
+          </div>
+        </div>
+        <div class="heart">♥</div>
+        <div>
+          <label class="f" for="name2">PLAYER 2</label>
+          <input type="text" id="name2" placeholder="Partner ka naam" maxlength="18" autocomplete="off">
+          <div class="gender" data-player="1">
+            <button type="button" class="gbtn" data-g="m">♂ Male</button>
+            <button type="button" class="gbtn sel" data-g="f">♀ Female</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" id="levelField">
+        <label class="f">LEVEL — KITNA BOLD?</label>
+        <div class="levels" id="levels">
+          <button type="button" class="level" data-level="romantic"><b>Romantic</b><span>Flying kiss, pyari selfie, dil ki baat</span></button>
+          <button type="button" class="level" data-level="bold"><b>Bold</b><span>Nudes, private pic, sexy video call</span></button>
+          <button type="button" class="level sel" data-level="full"><b>Full Bold 18+</b><span>Live nude call, male/female ke hisaab se dare</span></button>
+        </div>
+      </div>
+
+      <div class="field" id="codeField" style="display:none">
+        <label class="f" for="code">GAME CODE — DO PHONES KE LIYE</label>
+        <div class="code-row">
+          <input type="number" id="code" inputmode="numeric" min="1000" max="9999" aria-label="Game code">
+          <button type="button" class="btn ghost" id="newCode">Naya code</button>
+        </div>
+        <div class="note">
+          <b>Online tareeqa:</b> dono apne apne mobile par yehi game kholo, <b>yehi code, yehi naam, yehi male/female aur yehi level</b> rakho — phir har move dono phones par <b>wahi block</b> tap karo. Male player ko male walay aur female player ko female walay sawal hi aayenge.<br>
+          Video call ya chat saath khula rakho. Challenge aaye to usi call/chat mein photo, voice note ya live dare karke wapas game par aa jao.
+        </div>
+      </div>
+
+      <button class="btn big" id="startBtn">Room banao — code lo ♥</button>
+    </div>
+
+    <div class="how">
+      <div><b>1. Random block nikalo</b>Block par kuch likha nahi — dare nikalne ke baad hi pata chalega. Neeche aur kinare wale blocks zyada khatarnak hain.</div>
+      <div><b>2. Online challenge karo</b>Video call, photo, voice note ya chat se dare poora karo, 10 dil (points) kamao. Pass karna bhi hamesha ok hai.</div>
+      <div><b>3. Tower bachao</b>Har block ke saath tower kamzor hota hai. Jis ke haathon gira, woh final bold online dare karega.</div>
+    </div>
+  </section>
+
+  <!-- ======== GAME ======== -->
+  <section id="game">
+    <div class="layout">
+      <div class="stage">
+        <div class="turn" id="turnBanner">—</div>
+        <div class="tower-zone">
+          <div class="tower" id="tower" aria-label="Block tower"></div>
+          <div class="base"></div>
+        </div>
+        <p class="hint" id="hint">Har block surprise hai — pehle se kuch pata nahi chalega. Sab se upar wali layer band hai; darmiyan wala block sab se mehfooz, kinare aur neeche wale sab se khatarnak.</p>
+      </div>
+
+      <aside class="panel">
+        <div class="scores">
+          <div class="score" id="score0"><div class="who">Player 1</div><div class="pts">0</div><div class="lbl">♥ dil</div></div>
+          <div class="score" id="score1"><div class="who">Player 2</div><div class="pts">0</div><div class="lbl">♥ dil</div></div>
+        </div>
+        <div class="meter-card">
+          <div class="row"><span>Tower ki taqat</span><span id="stabVal">100%</span></div>
+          <div class="meter"><i id="stabBar" style="width:100%"></i></div>
+          <p id="stabText">Tower mazboot khara hai. Aaram se shuru karo…</p>
+        </div>
+        <div class="legend">
+          <h3>Online surprise blocks ?</h3>
+          <p style="margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)">Block par kuch likha nahi hai — sawal, flying kiss, photo, video call ya full bold online dare, kuch bhi nikal sakta hai. Dare sirf block nikalne ke <b>baad</b> pata chalega. Random block chuno, himmat se! Male player ko male walay aur female player ko female walay sawal hi aayenge.</p>
+        </div>
+        <button class="btn ghost" id="quitBtn">Game khatam karke wapas jao</button>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<!-- ======== CHALLENGE MODAL ======== -->
+<div class="overlay" id="challengeModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <span class="cat-chip" id="chCat">DARE</span>
+    <p class="challenge-text" id="chText"></p>
+    <p class="challenge-who" id="chWho"></p>
+    <div class="row2">
+      <button class="btn" id="chDone">Ho gaya ♥ +10</button>
+      <button class="btn ghost" id="chPass">Pass</button>
+    </div>
+    <p class="consent">Mana karna hamesha ok hai — pass par koi saza nahi. “Ruko” matlab foran ruko. Photo/video sirf tum dono ke beech rahe, screenshot ya recording bina ijazat nahi.</p>
+  </div>
+</div>
+
+<!-- ======== END MODAL ======== -->
+<div class="overlay" id="endModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="big18" style="font-size:30px">♥</div>
+    <h2 id="endTitle">Tower gir gaya!</h2>
+    <p id="endText"></p>
+    <div class="final-dare" id="endDare"></div>
+    <button class="btn" id="againBtn">Phir se khelo</button>
+    <button class="btn ghost" id="endHomeBtn">Setup par wapas</button>
+  </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+"use strict";
+/* ================= DATA ================= */
+var CATS = {
+  SAWAL:{label:"SAWAL", color:"#7c4dff"},
+  KISS:{label:"FLYING KISS", color:"#e91e63"},
+  VIDEO:{label:"VIDEO CALL", color:"#ff7043"},
+  PHOTO:{label:"PHOTO DARE", color:"#c2183f"},
+  DARE:{label:"DARE", color:"#d81b60"},
+  DIL:{label:"DIL KI BAAT", color:"#00897b"},
+  BOLD:{label:"FULL BOLD", color:"#212121"}
+};
+/* {p} = partner ka naam, {me} = khiladi ka naam */
+var POOLS = {
+romantic: [
+ {c:"DIL", t:"Video call par {p} ki aankhon mein 30 second bina bole dekho. Jo pehle hansa, woh camera mein flying kiss bhejega."},
+ {c:"SAWAL", t:"Voice note mein {p} ko batao: pehli dafa jab tum ne {p} ko dekha tha, dil mein sab se pehle kya aaya tha?"},
+ {c:"KISS", t:"Camera mein {p} ko ek flying kiss do, phir kiss karte hue apni pic bhej do."},
+ {c:"VIDEO", t:"Video call par apna haath apne dil par rakho aur 20 second tak {p} ko dekhte raho, bina kuch bole."},
+ {c:"SAWAL", t:"Chat mein {p} ki woh ek aadat batao jo tumhein sab se zyada cute lagti hai."},
+ {c:"DARE", t:"{p} ko voice note mein 30 second ki chhoti si shayari ya gana gaa kar bhejo — besura bhi chalega."},
+ {c:"DIL", t:"Video call par {p} ko batao ke tum dono ki sab se pyari yaad kaunsi hai, aur kyun."},
+ {c:"KISS", t:"Video call par dono gaalon ki taraf flying kiss do, phir chat mein poochho: teesri kiss kahan chahiye?"},
+ {c:"VIDEO", t:"Camera ke saamne apne kandhon aur gardan ko ahista massage karo — {p} guide karega ke kahan aur kaise."},
+ {c:"SAWAL", t:"Chat mein {p} ke liye ek perfect online date ka plan batao: video call par kya khao ge, kya dekho ge, kya baatein karo ge?"},
+ {c:"DARE", t:"Video call par {p} ke liye 1 minute slow dance karo, apni Hips ahista hilate hue, camera ki taraf dekhte hue."},
+ {c:"DIL", t:"Voice note mein {p} ko woh teen cheezein batao jin ke liye tum us ke shukarguzar ho."},
+ {c:"KISS", t:"Screen ko kiss karne ki acting karo aur usi pose ki pic {p} ko bhej do."},
+ {c:"SAWAL", t:"Voice note mein sach batao: {p} ki muskurahat dekh kar tumhare dil mein kya hota hai?"},
+ {c:"VIDEO", t:"Video call par baalon mein ungliyan phero, sexy smile do, aur {p} ko 30 second sirf dekhne do."},
+ {c:"PHOTO", t:"Abhi apni sab se pyari selfie {p} ko bhejo, saath mein ek pyara sa caption bhi likho."},
+ {c:"DIL", t:"Voice note mein {p} ko woh baat batao jo tum ne kabhi kisi ko nahi batayi, lekin {p} ko batana chahte the."},
+ {c:"SAWAL", t:"Chat mein {p} ko batao: tumhare khayal mein tum dono ki sab se mazboot cheez kya hai?"},
+ {c:"KISS", t:"Teen alag poses mein flying kiss wali pics bhej do — naak, gaal aur honton ki taraf ishara karke."},
+ {c:"PHOTO", t:"Apni hatheli par dil banao, us ki photo {p} ko bhejo, aur neeche sirf {p} ka naam likho."},
+ {c:"PHOTO", g:"m", t:"Apne biceps flex karke ek hero wali selfie {p} ko bhejo, saath mein flying kiss wala pose bhi."},
+ {c:"VIDEO", g:"m", t:"Video call par shirt ke upar walay button khol kar apna seena tease karke dikhao, {p} ko dekhte hue muskurate raho."},
+ {c:"PHOTO", g:"f", t:"Baal khol kar apni sab se pyari aur sexy selfie {p} ko bhejo — woh wali jo sirf {p} ke liye ho."},
+ {c:"VIDEO", g:"f", t:"Video call par baalon ko jhatka do, gardan ki taraf ishara karo aur {p} ko flying kiss do."}
+],
+bold: [
+ {c:"PHOTO", t:"Apni ek nude pic {p} ko bhejo — view-once mein, sirf agar tum comfortable ho. Comfortable na ho to sab se sexy pose wali pic bhejo, zabardasti bilkul nahi."},
+ {c:"SAWAL", t:"Voice note mein {p} ko batao: apne private part ke baare mein tumhein sab se zyada kis baat par confidence hai, aur kis baat par sharm aati hai?"},
+ {c:"VIDEO", t:"Video call par kapdon ke upar se apne private part ko 1 minute ahista ragdo, {p} ko dekhte hue. Phir poochho: ‘Aur dekhna hai?’"},
+ {c:"SAWAL", t:"Chat mein sach batao: tum haftay mein kitni dafa masturbate karte ho, aur us waqt dimagh mein sab se zyada kya chalta hai?"},
+ {c:"VIDEO", t:"Camera ke saamne shirt ke andar haath daal kar apne seene aur nipples ko ahista tease karo, 1 minute — {p} sirf dekhega."},
+ {c:"BOLD", t:"{p} ko voice note mein dirty talk karke bhejo: batao tum {pp} ke saath bilkul kya karna chahte ho, lafz ba lafz."},
+ {c:"SAWAL", t:"Video call par {p} se poochho: ‘Tumhein oral zyada pasand hai ya haath se?’ Jawab mile to online demo ka vaada karo."},
+ {c:"KISS", t:"Camera ko slow kiss karo, phir gardan aur seene ki taraf flying kisses bhejte hue kiss wali pic bhej do."},
+ {c:"PHOTO", t:"Shirt utaar kar apne seene ki sexy selfie {p} ko bhejo — sirf {p} ke liye."},
+ {c:"SAWAL", t:"Voice note mein apni sab se wild sexual fantasy {p} ko poori detail mein batao. Kuch mat chhupao, sharmao bhi mat."},
+ {c:"PHOTO", t:"{p} ko abhi ek sexy selfie bhejo — shirtless ya sab se bold pose mein. Caption mein likho: ‘Sirf tumhare liye.’"},
+ {c:"VIDEO", t:"Video call par apni taangon ke andar wali taraf ghutno se private part ke bilkul qareeb tak ahista haath phero, phir wapas — 1 minute tease."},
+ {c:"SAWAL", t:"Chat mein {p} ko batao: tumhein sex mein kaunsi position sab se zyada garam karti hai, aur kyun?"},
+ {c:"VIDEO", t:"Bistar par let kar camera upar rakho aur {p} ko dirty talk mein batao ke tum usay kitni dafa orgasm karwana chahte ho."},
+ {c:"BOLD", t:"Chat mein {p} se poochho ke woh {mp} dekhna chahta/chahti hai ya nahi. Haan kahe to photo ya live dikhao, na kahe to sirf tease karo."},
+ {c:"SAWAL", t:"Chat mein sach batao: kabhi porn dekh kar masturbate kiya hai? Kaunsi type sab se zyada pasand hai?"},
+ {c:"VIDEO", g:"f", t:"Video call par apni Boobies ko dono haathon se dabao, squeeze karo aur nipples ko tease karo — {p} ko dekhte hue, 1 minute."},
+ {c:"VIDEO", g:"m", t:"Camera ke saamne kapdon ke upar se apne Lun ko pakdo aur ahista dabao, 30 second, {p} ki aankhon mein dekhte hue."},
+ {c:"SAWAL", t:"Chat mein {p} se poochho: ‘Main tumhein sab se zyada kab garam lagta/lagti hoon — kapdon mein ya bina kapdon ke?’"},
+ {c:"DARE", t:"Video call par slow strip karo — ek ek kapda ahista, apni Hips hilate hue tease karte hue. Aakhri kapda {p} ke kehne par utaaro, agar tum comfortable ho."},
+ {c:"BOLD", t:"{p} ko ek sext message bhejo: aisa message likho ke padh kar {p} garam ho jaye. Phir video call par us ka chehra dekho."},
+ {c:"SAWAL", t:"Voice note mein {p} ko batao ke tumhein us ke jism ka kaunsa hissa sab se zyada turn on karta hai — private parts samet, sach sach."},
+ {c:"VIDEO", t:"Video call par aankhon par patti bandho aur khud ko ahista chhoo — {p} sirf awaaz se guide karega ke haath kahan le jana hai."},
+ {c:"BOLD", t:"Voice note mein {p} ko apni woh sexual khwahish whisper karke bhejo jo tum ne kabhi bolne ki himmat nahi ki."},
+ {c:"PHOTO", g:"m", t:"Apne Lun ki pic {p} ko bhejo — view-once mein, sirf agar tum comfortable ho. Na ho to underwear ke upar se bulge wali pic bhejo."},
+ {c:"VIDEO", g:"m", t:"Video call par apne Lun ko haath se ahista stroke karo, 1 minute, {p} ko dekhte hue. Speed {p} guide karega."},
+ {c:"SAWAL", g:"m", t:"Chat mein sach batao: tumhara Lun hard hone par kitna lamba hota hai? Aur {p} ko dekh kar sab se zyada kab hard hota hai?"},
+ {c:"VIDEO", g:"m", t:"Camera ke saamne apne balls ko ahista massage karo aur Lun ko tease karo — orgasm tak mat jao, sirf tease karo."},
+ {c:"BOLD", g:"m", t:"Voice note mein {p} ko batao ke tum apne Lun ke saath us ke jism par kya kya karna chahte ho, poori detail mein."},
+ {c:"PHOTO", g:"m", t:"Shirtless mirror selfie bhejo jisme tumhara bulge saaf nazar aaye — caption likho: 'Ye sab tumhara hai.'"},
+ {c:"PHOTO", g:"f", t:"Apni Phuddi ki pic {p} ko bhejo — view-once mein, sirf agar tum comfortable ho. Na ho to underwear wali sab se sexy pic bhejo."},
+ {c:"VIDEO", g:"f", t:"Video call par apni Phuddi ko ungliyon se ahista ragdo, 1 minute, {p} ko dekhte hue. {p} guide karega ke kahan ragadna hai."},
+ {c:"SAWAL", g:"f", t:"Chat mein sach batao: tum sab se zyada wet kab hoti ho? {p} ki kaunsi baat tumhein foran garam kar deti hai?"},
+ {c:"VIDEO", g:"f", t:"Video call par bra ke strap ahista kandhe se girao aur apni Boobies ko tease karke dikhao, 1 minute, {p} ko dekhte hue."},
+ {c:"BOLD", g:"f", t:"Voice note mein {p} ko batao ke tum chahti ho woh tumhari Phuddi ke saath bilkul kya kare, poori detail mein."},
+ {c:"PHOTO", g:"f", t:"Bra ya sab se sexy outfit mein selfie bhejo jisme tumhari Boobies saaf nazar aayen — caption likho: 'Sirf tumhare liye.'"}
+],
+full: [
+ {c:"PHOTO", t:"Apni full nude pic {p} ko bhejo — view-once mein, face chhupana hai to chhupa lo. Sirf agar tum comfortable ho; mana karna bilkul ok hai, photo sirf tum dono ke beech rahegi."},
+ {c:"VIDEO", t:"Video call par {p} ko dekhte hue camera par oral dene ki acting karo — zuban aur honton se tease karo aur dirty talk bhi karo, 2 minute."},
+ {c:"SAWAL", t:"Voice note mein {p} ko batao: tumhein apne private part ka size aur shape kaisa lagta hai? Aur {p} ka private part tumhein kitna turn on karta hai?"},
+ {c:"VIDEO", t:"Video call par apne private part ko haath se 2 minute tease karo — kabhi ahista, kabhi tez, lekin orgasm tak mat jao. {p} guide karega, ye edging hai."},
+ {c:"BOLD", t:"Dono video call par kapde utaaro aur 1 minute sirf ek dusre ke jism ko dekho — khud ko chhoona bhi mana hai. Phir batao sab se pehle kahan chhoona chahte ho."},
+ {c:"SAWAL", t:"Chat mein sach batao: tum ne kabhi kisi aur ke saath sex ka socha hai? Threesome ki fantasy kabhi aayi hai? Detail batao."},
+ {c:"VIDEO", t:"Camera ka angle aisa rakho ke tumhara private part saaf nazar aaye, phir finger aur haath se usay tease karo — {p} instructions dega."},
+ {c:"KISS", t:"Apni taangon ke andar aur pait ko kiss karte hue pic bhejo, phir video call par private part ki taraf flying kiss do — asal jagah abhi tease hi rahegi."},
+ {c:"BOLD", t:"Video call par {p} ke liye full nude pose do, 1 minute — sirf agar tum comfortable ho, warna sab se bold sexy dance karo."},
+ {c:"SAWAL", t:"Chat mein {p} se poochho: ‘Tumhein orgasm sab se zyada kis cheez se hota hai — oral, haath, ya andar?’ Jawab yaad rakho, agli video call par kaam aayega."},
+ {c:"VIDEO", t:"Deewar ke saath khade ho kar video call par ahista kapde utaaro aur dirty talk karte hue apne private part ko haath se tease karo."},
+ {c:"VIDEO", g:"f", t:"Video call par apni clit ko finger se 1 minute ahista ragdo. {p} guide karega ke kahan aur kitna tez."},
+ {c:"SAWAL", t:"Voice note mein apna sab se ganda sexual khayal {p} ko batao — woh jo tum ne kabhi kisi ko nahi bataya."},
+ {c:"BOLD", t:"Video call par {p} ke saamne masturbate karke dikhao — {p} sirf dekhega aur guide karega. Comfortable na ho to pass kar do."},
+ {c:"PHOTO", t:"Shower ke baad geele jism ki sexy selfie {p} ko bhejo — nude sirf agar tum comfortable ho, warna towel wali bold pic."},
+ {c:"SAWAL", t:"Chat mein {p} ko batao: tumhein cum kahan karna / karwana sab se zyada pasand hai? Sach, bina sharmaye."},
+ {c:"KISS", t:"Camera ko oral style mein kiss karo — zuban dikhao, hont chaato, aur kiss karte hue apni pic {p} ko bhej do."},
+ {c:"BOLD", t:"Video call par roleplay karo: {p} tumhara boss / teacher hai aur tum usay khush karne aaye ho. 2 minute wohi scene khelo, bebaaki se."},
+ {c:"VIDEO", g:"f", t:"Video call par apni Phuddi mein finger daal kar ahista andar-bahar tease karo, {p} ko dekhte hue — sirf agar tum comfortable ho. Dard ho to foran ruk jao."},
+ {c:"SAWAL", t:"Chat mein sach batao: kabhi sex toy use kiya hai ya karna chahte ho? Kaunsa? {p} ke saath video call par try karoge?"},
+ {c:"PHOTO", t:"Mirror ke saamne apni sab se bold nude ya sexy selfie lo aur {p} ko bhejo — sirf tum dono ke beech rahegi."},
+ {c:"VIDEO", g:"f", t:"Video call par apni Boobies ko zor se dabao, squeeze karo, nipples ko pinch aur tease karo — saath mein halki si moan wali awaaz bhi nikalo."},
+ {c:"SAWAL", t:"Chat mein {p} se poochho ke anal ke baare mein woh kya sochta/sochti hai — sirf baat karo, zabardasti ka sawal hi nahi."},
+ {c:"PHOTO", t:"{mp} ki close-up pic {p} ko bhejo, view-once mein. {p} bhi wapas bheje, agar comfortable ho. Dono pics sirf tum dono ke paas rahengi."},
+ {c:"VIDEO", t:"Video call par haath se khud ko orgasm ke bilkul qareeb le jao, phir ruk jao. {p} tumhari halat dekhega aur muskurayega — ye edging hai."},
+ {c:"SAWAL", t:"Voice note mein {p} ko batao ke sex ke dauran tumhein kaunsi awaaz, kaunsa lafz sab se zyada garam karta hai. Phir {p} wohi voice note mein bol kar bheje."},
+ {c:"BOLD", t:"Video call par haath sar ke upar pakdo, aankhon par patti bandho, phir khud ko jahan chaho chhoo — {p} sirf awaaz se guide karega."},
+ {c:"KISS", t:"Munh mein baraf lo aur camera ko slow kiss karo, phir apne seene aur nipples par baraf pherte hue video call par dikhao."},
+ {c:"VIDEO", g:"m", t:"Bina kapdon ke camera ke saamne apne Lun ko haath mein pakad kar hilao aur tease karo, 2 minute — {p} ki instructions par speed badlo."},
+ {c:"BOLD", t:"Voice note mein {p} se vaada karo: agli video call par {p} jo sexual dare dega, tum woh karo ge. Vaada kiss wali pic bhej kar seal karo."},
+ {c:"VIDEO", g:"m", t:"Video call par apne hard Lun ko haath se stroke karo jab tak precum na nikal aaye, phir precum finger par laga kar camera ko dikhao."},
+ {c:"PHOTO", g:"m", t:"Apne hard Lun ki close-up pic {p} ko bhejo, view-once mein. Sirf agar tum comfortable ho — pic sirf tum dono ke beech rahegi."},
+ {c:"VIDEO", g:"m", t:"Video call par tez stroke karo, orgasm ke bilkul qareeb ja kar ruk jao, phir balls massage karo. Ye edging 2 minute chalegi, {p} guide karega."},
+ {c:"SAWAL", g:"m", t:"Chat mein sach batao: tumhara cum kitna nikalta hai, aur kabhi video call par {p} ke saamne cum kiya hai? Karna chahoge?"},
+ {c:"BOLD", g:"m", t:"Video call par {p} ke kehne par masturbate karke cum karke dikhao — sirf agar tum comfortable ho, mana karna bilkul ok hai."},
+ {c:"VIDEO", g:"m", t:"Camera ke saamne apne Lun ko haath mein pakad kar hilao, thigh par slap karo aur {p} ko dirty talk mein batao ke tum us ke saath kya karna chahte ho."},
+ {c:"SAWAL", g:"m", t:"Voice note mein {p} ko batao: blowjob mein tumhein sab se zyada kya pasand hai — deep, ahista, ya balls ke saath khelna? Detail batao."},
+ {c:"BOLD", g:"m", t:"{p} ko apne Lun ki video bhejo jisme tum usay stroke kar rahe ho aur {p} ka naam le kar dirty talk kar rahe ho."},
+ {c:"VIDEO", g:"f", t:"Video call par apni Phuddi mein do finger daal kar ahista andar-bahar karo, 2 minute, {p} ko dekhte hue. Dard ho to foran ruk jao."},
+ {c:"PHOTO", g:"f", t:"Apni Phuddi ki close-up pic {p} ko bhejo, view-once mein. Sirf agar tum comfortable ho — pic sirf tum dono ke beech rahegi."},
+ {c:"VIDEO", g:"f", t:"Video call par apni clit ko tez ragdo, orgasm ke bilkul qareeb ja kar ruk jao. Ye edging 2 minute chalegi, {p} guide karega."},
+ {c:"SAWAL", g:"f", t:"Chat mein sach batao: tumhein orgasm kitni dafa hota hai, aur kabhi fingering se squirt hua hai? {p} ke saamne video call par karogi?"},
+ {c:"BOLD", g:"f", t:"Video call par fingering karke orgasm karke dikhao — sirf agar tum comfortable ho, mana karna bilkul ok hai."},
+ {c:"VIDEO", g:"f", t:"Camera ke saamne ek haath se Boobies squeeze karo, nipple pinch karo, dusre haath se Phuddi ragdo — baari baari, 2 minute."},
+ {c:"SAWAL", g:"f", t:"Voice note mein {p} ko batao: tumhein Lun ka size kitna pasand hai, aur andar kitna deep jana tumhein sab se zyada garam karta hai?"},
+ {c:"PHOTO", g:"f", t:"Apni wet Phuddi ya geeli underwear ki pic {p} ko bhejo aur caption likho: 'Ye tumhari wajah se hai.'"}
+]
+};
+var FINALS = {
+ romantic: {
+  m: "{loser} tower girane ki saza mein video call par {winner} ko 2 minute flying kisses aur pyari baatein dega, aur ek kiss karte hue pic bhi bhejega.",
+  f: "{loser} tower girane ki saza mein video call par {winner} ko 2 minute flying kisses aur pyari baatein degi, aur ek kiss karte hue pic bhi bhejegi."
+ },
+ bold: {
+  m: "{loser} tower girane ki saza mein {winner} ko apne Lun ki pic bhejega aur video call par 2 minute strip tease karke apna Lun stroke karke dikhayega — comfortable hona shart hai, mana karna ok hai.",
+  f: "{loser} tower girane ki saza mein {winner} ko apni Phuddi ya Boobies ki pic bhejegi aur video call par 2 minute strip tease karke khud ko tease karke dikhayegi — comfortable hona shart hai, mana karna ok hai."
+ },
+ full: {
+  m: "{loser} tower girane ki saza mein agli video call par {winner} ka ghulam hai — nude pose, hard Lun ki pic, Lun stroke/masturbate dare, jo {winner} kahe woh online hoga (razamandi shart hai). Pehla dare abhi, isi waqt, camera on karke.",
+  f: "{loser} tower girane ki saza mein agli video call par {winner} ki ghulam hai — nude pose, Phuddi ki pic, fingering/masturbate dare, jo {winner} kahe woh online hoga (razamandi shart hai). Pehla dare abhi, isi waqt, camera on karke."
+ }
+};
+/* ================= STATE ================= */
+var LAYERS = 12, PER = 3;
+var state = null;
+var level = "full";
+var genders = ["m", "f"];
+/* online (do phone, live sync) */
+var mode = "online";           /* "online" | "local" */
+var role = "host";             /* "host" room banata hai, "guest" join karta hai */
+var myGender = "m";
+var online = null;             /* {myIdx, isHost} jab connected ho */
+var peerObj = null, connObj = null, roomCode = "", connectTimer = null;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function mulberry32(seed){
+  var a = seed >>> 0;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, rng){
+  for(var i=arr.length-1;i>0;i--){ var j=Math.floor(rng()*(i+1)); var tmp=arr[i]; arr[i]=arr[j]; arr[j]=tmp; }
+  return arr;
+}
+function vibrate(ms){ if(navigator.vibrate) navigator.vibrate(ms); }
+
+/* ================= SETUP UI ================= */
+$("ageYes").addEventListener("click", function(){ $("ageGate").classList.remove("open"); });
+$("ageNo").addEventListener("click", function(){
+  $("ageMsg").style.display = "block";
+  $("ageYes").style.display = "none"; $("ageNo").style.display = "none";
+});
+$("levels").addEventListener("click", function(e){
+  var b = e.target.closest(".level"); if(!b) return;
+  level = b.getAttribute("data-level");
+  var all = document.querySelectorAll(".level");
+  for(var i=0;i<all.length;i++) all[i].classList.toggle("sel", all[i]===b);
+});
+document.querySelectorAll(".gender").forEach(function(box){
+  box.addEventListener("click", function(e){
+    var b = e.target.closest(".gbtn"); if(!b) return;
+    var p = parseInt(box.getAttribute("data-player"), 10);
+    genders[p] = b.getAttribute("data-g");
+    box.querySelectorAll(".gbtn").forEach(function(x){ x.classList.toggle("sel", x === b); });
+  });
+});
+function randomCode(){ return 1000 + Math.floor(Math.random()*9000); }
+$("code").value = randomCode();
+$("newCode").addEventListener("click", function(){ $("code").value = randomCode(); });
+
+/* ----- online setup UI ----- */
+function refreshSetupUI(){
+  var on = mode === "online";
+  $("onlinePanel").style.display = on ? "block" : "none";
+  $("localNames").style.display = on ? "none" : "grid";
+  $("codeField").style.display = on ? "none" : "block";
+  $("levelField").style.display = (on && role === "guest") ? "none" : "block";
+  $("joinWrap").style.display = (on && role === "guest") ? "block" : "none";
+  $("startBtn").textContent = !on ? "Tower banao — game shuru ♥"
+    : role === "host" ? "Room banao — code lo ♥" : "Room join karo ♥";
+}
+$("modeToggle").addEventListener("click", function(e){
+  var b = e.target.closest("[data-mode]"); if(!b) return;
+  mode = b.getAttribute("data-mode");
+  this.querySelectorAll("[data-mode]").forEach(function(x){ x.classList.toggle("sel", x === b); });
+  refreshSetupUI();
+});
+$("roleToggle").addEventListener("click", function(e){
+  var b = e.target.closest("[data-role]"); if(!b) return;
+  role = b.getAttribute("data-role");
+  this.querySelectorAll("[data-role]").forEach(function(x){ x.classList.toggle("sel", x === b); });
+  refreshSetupUI();
+});
+$("myGenderBox").addEventListener("click", function(e){
+  var b = e.target.closest(".gbtn"); if(!b) return;
+  myGender = b.getAttribute("data-g");
+  this.querySelectorAll(".gbtn").forEach(function(x){ x.classList.toggle("sel", x === b); });
+});
+function setStatus(html){
+  var el = $("connStatus");
+  el.style.display = html ? "block" : "none";
+  el.innerHTML = html || "";
+}
+$("copyCodeBtn").addEventListener("click", function(){
+  var btn = this;
+  function done(){ btn.textContent = "Copy ho gaya ♥"; setTimeout(function(){ btn.textContent = "Code copy karo"; }, 2000); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(roomCode).then(done, function(){});
+  }
+});
+refreshSetupUI();
+
+
+/* ================= GAME ================= */
+function startGame(){
+  if(mode === "online"){ startOnline(); return; }
+  online = null;
+  var n1 = $("name1").value.trim() || "Player 1";
+  var n2 = $("name2").value.trim() || "Player 2";
+  var code = parseInt($("code").value, 10);
+  if(!code || code < 1000 || code > 9999){ code = randomCode(); $("code").value = code; }
+  startGameWith([n1, n2], genders.slice(), level, code);
+}
+function startGameWith(names, gendersArr, levelVal, code){
+  level = levelVal;
+  var rng = mulberry32(code * 7919 + level.length * 131);
+  var catKeys = Object.keys(CATS);
+  var blocks = [];
+  for(var l=0;l<LAYERS;l++){
+    for(var p=0;p<PER;p++){
+      blocks.push({ layer:l, pos:p, cat:catKeys[Math.floor(rng()*catKeys.length)], gone:false });
+    }
+  }
+  state = {
+    names:names, genders:gendersArr, level:level, code:code, rng:rng, blocks:blocks,
+    turn:0, scores:[0,0], stability:100, pulled:0, busy:false, over:false,
+    deck: shuffle(POOLS[level].slice(), rng), deckIdx:0, current:null
+  };
+  $("setup").style.display = "none";
+  $("game").style.display = "block";
+  document.querySelector(".hero").style.display = "none";
+  renderTower(); renderPanel();
+  window.scrollTo(0,0);
+}
+$("startBtn").addEventListener("click", startGame);
+$("quitBtn").addEventListener("click", backToSetup);
+$("endHomeBtn").addEventListener("click", function(){ $("endModal").classList.remove("open"); backToSetup(); });
+$("againBtn").addEventListener("click", function(){
+  if(online && !online.isHost) return; /* guest host ka intezaar karega */
+  $("endModal").classList.remove("open");
+  if(online){
+    var seed = randomCode();
+    sendOnline({type:"restart", seed:seed});
+    startGameWith(state.names, state.genders, state.level, seed);
+  } else {
+    $("code").value = randomCode();
+    startGame();
+  }
+});
+function backToSetup(){
+  $("game").style.display = "none";
+  $("setup").style.display = "block";
+  document.querySelector(".hero").style.display = "block";
+  state = null;
+  closeOnline();
+  $("roomCodeWrap").style.display = "none";
+  setStatus("");
+  $("startBtn").disabled = false;
+  refreshSetupUI();
+  window.scrollTo(0,0);
+}
+
+/* ================= ONLINE (do phone, live sync) =================
+   Dono phones seedha ek dusre se judte hain (WebRTC). Koi server
+   game ka data store nahi karta — har move foran dusre phone par
+   waisa hi chal jata hai, is liye tower dono jagah ek jaisa rehta hai. */
+function sendOnline(msg){
+  if(connObj && connObj.open){ try{ connObj.send(msg); }catch(e){} }
+}
+function closeOnline(){
+  if(connectTimer){ clearTimeout(connectTimer); connectTimer = null; }
+  try{ if(connObj) connObj.close(); }catch(e){}
+  try{ if(peerObj) peerObj.destroy(); }catch(e){}
+  connObj = null; peerObj = null; online = null;
+}
+function onlineFail(msg){
+  closeOnline();
+  $("roomCodeWrap").style.display = "none";
+  $("startBtn").disabled = false;
+  setStatus("<b>Connect nahi ho saka.</b> " + msg);
+}
+function startOnline(){
+  var myName = $("myName").value.trim();
+  if(!myName){ setStatus("<b>Pehle apna naam likho</b> — partner ko yehi naam dikhega."); $("myName").focus(); return; }
+  if(typeof Peer === "undefined"){
+    setStatus("<b>Online library load nahi hui.</b> Internet check karke page dobara kholo, ya “Ek phone” mode khelo.");
+    return;
+  }
+  closeOnline();
+  $("startBtn").disabled = true;
+  if(role === "host"){
+    roomCode = String(100000 + Math.floor(Math.random()*900000));
+    setStatus('<span class="pulse-dot"></span>Room ban raha hai…');
+    peerObj = new Peer("couples-tower-" + roomCode);
+    peerObj.on("open", function(){
+      $("roomCodeText").textContent = roomCode;
+      $("roomCodeWrap").style.display = "block";
+      setStatus('<span class="pulse-dot"></span><b>Partner ka intezaar hai…</b> Upar wala code partner ko bhej do. Woh join karega to game dono phones par khud shuru ho jayegi.');
+    });
+    peerObj.on("connection", function(conn){ setupConn(conn, myName); });
+    peerObj.on("error", function(err){
+      if(err && err.type === "unavailable-id"){ $("startBtn").disabled = false; startOnline(); return; }
+      onlineFail("Internet check karke dobara room banao.");
+    });
+  } else {
+    var code = $("joinCode").value.replace(/\D/g, "");
+    if(code.length !== 6){ $("startBtn").disabled = false; setStatus("<b>Partner ka 6 digit code daalo</b> — woh code jo us ke phone par room banate waqt aaya tha."); $("joinCode").focus(); return; }
+    roomCode = code;
+    setStatus('<span class="pulse-dot"></span><b>Partner se jud rahe hain…</b> Ek lamha ruko.');
+    peerObj = new Peer();
+    peerObj.on("open", function(){
+      var conn = peerObj.connect("couples-tower-" + code, {reliable:true});
+      setupConn(conn, myName);
+      connectTimer = setTimeout(function(){
+        if(!online) onlineFail("Code ghalat ho sakta hai, ya partner ne room band kar diya hai. Partner se naya code lekar dobara try karo.");
+      }, 18000);
+    });
+    peerObj.on("error", function(err){
+      if(err && err.type === "peer-unavailable"){
+        onlineFail("Is code ka koi room nahi mila. Check karo ke partner ne room banaya hua hai aur code bilkul sahi likha hai.");
+      } else if(!online){
+        onlineFail("Internet check karke dobara try karo.");
+      }
+    });
+  }
+}
+function setupConn(conn, myName){
+  connObj = conn;
+  conn.on("open", function(){
+    if(role === "guest"){
+      sendOnline({type:"hello", name:myName, gender:myGender});
+      setStatus('<span class="pulse-dot"></span><b>Jud gaye!</b> Game shuru ho rahi hai…');
+    }
+  });
+  conn.on("data", function(data){
+    if(!data || !data.type) return;
+    if(data.type === "hello" && role === "host"){
+      var seed = randomCode();
+      online = {myIdx:0, isHost:true};
+      var names = [myName, String(data.name || "Partner").slice(0,18)];
+      var gs = [myGender, data.gender === "f" ? "f" : "m"];
+      sendOnline({type:"start", names:names, genders:gs, level:level, seed:seed});
+      startGameWith(names, gs, level, seed);
+    } else if(data.type === "start" && role === "guest"){
+      if(connectTimer){ clearTimeout(connectTimer); connectTimer = null; }
+      online = {myIdx:1, isHost:false};
+      var names = [
+        String((data.names && data.names[0]) || "Partner").slice(0,18),
+        String((data.names && data.names[1]) || myName).slice(0,18)
+      ];
+      var gs = [
+        (data.genders && data.genders[0]) === "f" ? "f" : "m",
+        (data.genders && data.genders[1]) === "f" ? "f" : "m"
+      ];
+      var lvl = POOLS[data.level] ? data.level : "romantic";
+      var seed = parseInt(data.seed, 10);
+      if(!seed || seed < 1000 || seed > 9999) seed = 1234;
+      startGameWith(names, gs, lvl, seed);
+    } else if(data.type === "pull"){
+      var l = parseInt(data.l, 10), p = parseInt(data.p, 10);
+      if(l >= 0 && l < LAYERS && p >= 0 && p < PER){
+        var btn = document.querySelector('.block[data-l="' + l + '"][data-p="' + p + '"]');
+        if(btn) pullBlock(l, p, btn, true);
+      }
+    } else if(data.type === "finish"){
+      if(state) finishTurn(!!data.scored, true);
+    } else if(data.type === "restart"){
+      var rseed = parseInt(data.seed, 10);
+      if(!rseed || rseed < 1000 || rseed > 9999) return;
+      $("endModal").classList.remove("open");
+      if(state) startGameWith(state.names, state.genders, state.level, rseed);
+    }
+  });
+  conn.on("close", function(){
+    if(state && !state.over){
+      $("hint").textContent = "Partner ka connection band ho gaya hai. Dobara judne ke liye game khatam karke naya room banao.";
+      $("turnBanner").innerHTML = "Connection band<small>Partner offline ho gaya hai</small>";
+    } else if(!state){
+      onlineFail("Partner ka connection band ho gaya. Dobara try karo.");
+    }
+    online = null;
+  });
+  conn.on("error", function(){
+    if(!state) onlineFail("Connection mein masla aaya. Dobara try karo.");
+  });
+}
+
+function renderTower(){
+  var tower = $("tower");
+  tower.className = "tower";
+  tower.innerHTML = "";
+  for(var l=LAYERS-1;l>=0;l--){
+    var row = document.createElement("div");
+    row.className = "layer" + (l % 2 ? " alt" : "");
+    for(var p=0;p<PER;p++){
+      (function(l,p){
+        var b = state.blocks[l*PER+p];
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "block" + (b.gone ? " gone" : "") + (l === LAYERS-1 ? " locked" : "");
+        btn.setAttribute("data-l", l); btn.setAttribute("data-p", p);
+        btn.setAttribute("aria-label", "Surprise block, layer " + (l+1) + ", number " + (p+1));
+        var seed = (l*PER+p) * 37 % 100;
+        btn.style.setProperty("--fx", ((seed % 9) - 4) * 26 + "px");
+        btn.style.setProperty("--fy", (40 + (seed % 5) * 26) + "px");
+        btn.style.setProperty("--fr", ((seed % 11) - 5) * 16 + "deg");
+        btn.innerHTML = '<span class="qmark">?</span>';
+        btn.addEventListener("click", function(){ pullBlock(l,p,btn); });
+        row.appendChild(btn);
+      })(l,p);
+    }
+    tower.appendChild(row);
+  }
+  updateWobble();
+}
+function updateWobble(){
+  var tower = $("tower");
+  if(!state || state.over) return;
+  var s = state.stability;
+  if(s < 72){
+    var deg = Math.min(2.6, (72 - s) / 22);
+    tower.style.setProperty("--wob", deg.toFixed(2) + "deg");
+    tower.style.setProperty("--wob-dur", Math.max(.7, 1.9 - (72 - s)/45) + "s");
+    tower.classList.add("wobbling");
+  } else {
+    tower.classList.remove("wobbling");
+  }
+}
+function genderSymbol(i){ return state.genders[i] === "m" ? "♂" : "♀"; }
+function renderPanel(){
+  var banner = $("turnBanner");
+  if(online && !state.over){
+    banner.innerHTML = state.turn === online.myIdx
+      ? "Tumhari bari ♥<small>" + esc(state.names[state.turn]) + " — random block nikalo, partner ko bhi dikhega</small>"
+      : esc(state.names[state.turn]) + " ki bari<small>Partner block nikal raha/rahi hai — yahin dekho, tumhari bari agle number par</small>";
+  } else {
+    banner.innerHTML = esc(state.names[state.turn]) + " " + genderSymbol(state.turn) + " ki bari<small>Random block nikalo — challenge online mobile par hoga</small>";
+  }
+  for(var i=0;i<2;i++){
+    var el = $("score"+i);
+    el.querySelector(".who").textContent = state.names[i] + " " + genderSymbol(i);
+    el.querySelector(".pts").textContent = state.scores[i];
+    el.classList.toggle("active", state.turn === i && !state.over);
+  }
+  var s = Math.max(0, Math.round(state.stability));
+  $("stabVal").textContent = s + "%";
+  $("stabBar").style.width = s + "%";
+  $("stabText").textContent =
+    s > 72 ? "Tower mazboot khara hai. Aaram se shuru karo…" :
+    s > 48 ? "Tower hilna shuru ho gaya hai. Soch kar block chuno." :
+    s > 28 ? "Khatra! Tower kabhi bhi gir sakta hai. Darmiyan wala block mehfooz hai." :
+             "Bas girne wala hai! Agla block aakhri ho sakta hai…";
+}
+
+function pullBlock(l, p, btn, fromRemote){
+  if(!state || state.busy || state.over) return;
+  if(online && !fromRemote && state.turn !== online.myIdx){
+    $("hint").textContent = "Abhi " + state.names[state.turn] + " ki bari hai — woh apne phone se block nikalega/nikalegi, tumhein yahin nazar aayega.";
+    vibrate(40); return;
+  }
+  if(l === LAYERS-1){
+    if(!fromRemote){ $("hint").textContent = "Sab se upar wali layer band hai — us ke neeche se block nikalo."; vibrate(40); }
+    return;
+  }
+  var b = state.blocks[l*PER+p];
+  if(b.gone) return;
+  if(online && !fromRemote) sendOnline({type:"pull", l:l, p:p});
+  state.busy = true;
+  btn.classList.add("pulling");
+  vibrate(30);
+  setTimeout(function(){
+    b.gone = true; state.pulled++;
+    /* khatra: neeche wali layer + kinare wala block = zyada nuqsan */
+    var depthRisk = (LAYERS - 1 - l) / (LAYERS - 1);      /* 0 upar, 1 neeche */
+    var edgeRisk = (p === 1) ? 0 : 1;                       /* darmiyan mehfooz */
+    var damage = 2.5 + depthRisk * 4.5 + edgeRisk * 2.2 + state.rng() * 3.5;
+    state.stability -= damage;
+    renderTower(); renderPanel();
+    var collapseRoll = state.rng();
+    var fell = state.stability <= 0 ||
+      (state.stability < 42 && collapseRoll < (42 - state.stability) / 130) ||
+      state.pulled >= (LAYERS - 1) * PER;
+    if(fell){ collapse(); return; }
+    showChallenge(b);
+  }, 480);
+}
+
+function nextChallenge(){
+  var g = state.genders[state.turn];
+  for(var tries = 0; tries < 300; tries++){
+    if(state.deckIdx >= state.deck.length){
+      state.deck = shuffle(POOLS[state.level].slice(), state.rng);
+      state.deckIdx = 0;
+    }
+    var ch = state.deck[state.deckIdx++];
+    if(!ch.g || ch.g === g) return ch;
+  }
+  return POOLS[state.level][0];
+}
+function showChallenge(block){
+  var ch = nextChallenge();
+  state.current = ch;
+  var me = state.names[state.turn], partner = state.names[1 - state.turn];
+  var chip = $("chCat");
+  chip.textContent = CATS[ch.c].label;
+  chip.style.background = CATS[ch.c].color;
+  var myPart = state.genders[state.turn] === "m" ? "Lun" : "Phuddi";
+  var partnerPart = state.genders[1 - state.turn] === "m" ? "Lun" : "Phuddi";
+  $("chText").textContent = ch.t.split("{p}").join(partner).split("{me}").join(me)
+    .split("{mp}").join(myPart).split("{pp}").join(partnerPart);
+  $("chWho").textContent = me + ", ye challenge tumhare liye hai — " + partner + " ke saath online poora karo.";
+  var mine = !online || state.turn === online.myIdx;
+  $("chDone").disabled = !mine;
+  $("chPass").disabled = !mine;
+  $("chDone").textContent = mine ? "Ho gaya ♥ +10" : me + " kar raha/rahi hai… intezaar karo";
+  $("chPass").textContent = mine ? "Pass" : "…";
+  $("challengeModal").classList.add("open");
+  vibrate([25, 40, 25]);
+}
+function finishTurn(scored, fromRemote){
+  if(online && !fromRemote) sendOnline({type:"finish", scored:!!scored});
+  $("challengeModal").classList.remove("open");
+  if(scored){
+    state.scores[state.turn] += 10;
+    heartsBurst();
+    vibrate(60);
+  }
+  state.turn = 1 - state.turn;
+  state.busy = false;
+  renderPanel();
+}
+$("chDone").addEventListener("click", function(){ if(state) finishTurn(true); });
+$("chPass").addEventListener("click", function(){ if(state) finishTurn(false); });
+
+function collapse(){
+  state.over = true; state.busy = false;
+  var loser = state.turn, winner = 1 - state.turn;
+  var tower = $("tower");
+  tower.classList.remove("wobbling");
+  requestAnimationFrame(function(){ tower.classList.add("fallen"); });
+  vibrate([90, 60, 140]);
+  $("turnBanner").innerHTML = "Tower gir gaya!<small>" + esc(state.names[loser]) + " ke haathon…</small>";
+  state.stability = Math.max(0, state.stability);
+  renderPanel();
+  setTimeout(function(){
+    $("endTitle").textContent = state.names[winner] + " jeet gaya/gayi! ♥";
+    $("endText").textContent = state.names[loser] + " ne woh block nikala jis se tower gir gaya. " +
+      "Score — " + state.names[0] + ": " + state.scores[0] + " ♥, " + state.names[1] + ": " + state.scores[1] + " ♥. " +
+      state.pulled + " blocks nikle.";
+    var fin = FINALS[state.level];
+    if(typeof fin !== "string") fin = fin[state.genders[loser]];
+    $("endDare").textContent = "FINAL DARE: " + fin
+      .split("{loser}").join(state.names[loser])
+      .split("{winner}").join(state.names[winner]);
+    var guestWait = online && !online.isHost;
+    $("againBtn").disabled = !!guestWait;
+    $("againBtn").textContent = guestWait ? state.names[0] + " nayi game shuru karega/karegi…" : "Phir se khelo";
+    $("endModal").classList.add("open");
+    heartsBurst();
+  }, 1100);
+}
+function heartsBurst(){
+  var box = $("hearts");
+  for(var i=0;i<16;i++){
+    var s = document.createElement("span");
+    s.textContent = "♥";
+    s.style.left = (4 + Math.random()*92) + "vw";
+    s.style.fontSize = (16 + Math.random()*26) + "px";
+    s.style.animationDelay = (Math.random()*0.5) + "s";
+    box.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); }, 3000); })(s);
+  }
+}
+</script>
+</body>
+</html>
